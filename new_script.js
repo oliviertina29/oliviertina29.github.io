@@ -1,363 +1,353 @@
-// Fonction principale d'initialisation
+// Modern Portfolio Script with GSAP and Advanced Interactions
+
+// Initialize all functions
 function initializeAll() {
-    console.log('Initializing all functions');
-
-    setupSmoothScrolling();
-    setupHeaderAnimation();
-    setupContactForm();
-    animateSections();
-    animateSkills();
-    handleSkillTooltip();
-    handleCertificateDisplay();
-    animateExperiences();
-    animateHeaderText();
+    console.log('Initializing modern portfolio...');
     setupParticles();
-    animateOnScroll();
-    animateLanguageBars();
-    setupMoreButton();
-    setupParallax();
-    animateSkillBars();
-    setupFloatingButtons();
-    setupSectionHighlights();
+    setupTypewriter();
+    setupFloatingNav();
+    setupScrollAnimations();
+    setupProjectCards();
+    setupSkillsRadar();
+    setupCertificateGallery();
+    setupLanguageBars();
+    setupContactForm();
+    setupThemeToggle();
+    setupPreloader();
 }
 
-// Gestion de l'affichage de la nouvelle section
-function setupMoreButton() {
-    const moreBtn = document.getElementById('moreBtn');
-    const moreSection = document.getElementById('more-about-me');
-
-    if (moreBtn && moreSection) {
-        moreBtn.addEventListener('click', function() {
-            moreSection.classList.toggle('hidden');
-            moreBtn.textContent = moreSection.classList.contains('hidden') ? 'More About Me' : 'Less About Me';
-        });
-    }
-}
-
-// Fonction pour animer les barres de langues
-function animateLanguageBars() {
-    const languageBars = document.querySelectorAll('.language-item .bg-blue-500, .language-item .bg-green-500');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animationPlayState = 'running';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    languageBars.forEach(bar => {
-        bar.style.animationPlayState = 'paused';
-        observer.observe(bar);
-    });
-}
-
-// Fonction pour animer les éléments au défilement 
-function animateOnScroll() {
-    const elements = document.querySelectorAll('.animate-fadeIn, .animate-slideInFromRight');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animationPlayState = 'running';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    elements.forEach(el => {
-        el.style.animationPlayState = 'paused';
-        observer.observe(el);
-    });
-}
-// Configuration du défilement fluide
-function setupSmoothScrolling() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-}
-
-// Configuration de l'animation de l'en-tête
-function setupHeaderAnimation() {
-    let header = document.querySelector('header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            header.classList.add('bg-opacity-90', 'backdrop-blur-sm');
-        } else {
-            header.classList.remove('bg-opacity-90', 'backdrop-blur-sm');
-        }
-    });
-}
-
-// Configuration du formulaire de contact
-function setupContactForm() {
-    let contactForm = document.querySelector('#contact form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', handleContactFormSubmit);
-    }
-}
-
-// Gestion de la soumission du formulaire de contact
-function handleContactFormSubmit(e) {
-    e.preventDefault();
-    let formData = new FormData(e.target);
-    
-    fetch(e.target.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-    }).then(response => {
-        if (response.ok) {
-            alert('Thank you for your message! I will get back to you soon.');
-            e.target.reset();
-        } else {
-            throw new Error('Network error');
-        }
-    }).catch(error => {
-        alert('Oops! An error occurred. Please try again later.');
-    });
-}
-
-// Animation des sections
-function animateSections() {
-    const sections = document.querySelectorAll('main section');
-    sections.forEach((section, index) => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(20px)';
-        section.style.transition = `opacity 0.5s ease, transform 0.5s ease ${index * 0.1}s`;
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+// Particles Setup
+function setupParticles() {
+    if (typeof particlesJS !== 'undefined') {
+        const particlesConfig = {
+            "particles": {
+                "number": {
+                    "value": 120,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000
+                    }
+                },
+                "color": {
+                    "value": ["#007bff", "#00ff00", "#ffffff"]
+                },
+                "shape": {
+                    "type": ["circle", "triangle", "star"],
+                    "stroke": {
+                        "width": 2,
+                        "color": "#007bff"
+                    }
+                },
+                "opacity": {
+                    "value": 0.8,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1.5,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 5,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 3,
+                        "size_min": 1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#007bff",
+                    "opacity": 0.4,
+                    "width": 2
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 4,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "bounce",
+                    "bounce": true,
+                    "attract": {
+                        "enable": true,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
                 }
-            });
-        }, { threshold: 0.1 });
-    
-        observer.observe(section);
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": ["repulse", "bubble"]
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 50,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 250,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 6
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        };
+
+        particlesJS('particles-js', particlesConfig, () => {
+            console.log('Particles loaded successfully');
+        });
+    }
+}
+
+// Typewriter Effect
+function setupTypewriter() {
+    const nameElement = document.getElementById('name');
+    const titleElement = document.getElementById('title');
+    const quoteElement = document.querySelector('#hero p:nth-child(3)');
+
+    if (nameElement && titleElement && quoteElement) {
+        typeWriter(nameElement, "TINA Djara Olivier", 0);
+        setTimeout(() => typeWriter(titleElement, "Data Scientist | Python Developer", 0), 2000);
+        setTimeout(() => typeWriter(quoteElement, "Building intelligent solutions for tomorrow's challenges", 0), 4000);
+    }
+}
+
+function typeWriter(element, text, i) {
+    if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(() => typeWriter(element, text, i), 50);
+    }
+}
+
+// Floating Navigation
+function setupFloatingNav() {
+    const navLinks = document.querySelectorAll('.floating-nav .nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
     });
 }
 
-// Animation des compétences
-function animateSkills() {
-    const skillItems = document.querySelectorAll('.skill-item');
-    skillItems.forEach(item => {
-        item.addEventListener('mouseenter', () => {
-            item.style.transform = 'translateX(10px)';
-            item.style.color = '#00ffff'; // Cyan
-            item.classList.add('neon-glow');
+// GSAP Scroll Animations
+function setupScrollAnimations() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animations
+    gsap.from('#hero img', {opacity: 0, scale: 0.8, duration: 1, delay: 0.5});
+    gsap.from('#hero h1', {opacity: 0, y: 50, duration: 1, delay: 0.7});
+    gsap.from('#hero p', {opacity: 0, y: 30, duration: 0.8, delay: 1, stagger: 0.2});
+    gsap.from('.stat-card', {opacity: 0, scale: 0.8, duration: 0.6, delay: 1.5, stagger: 0.2});
+
+    // Timeline animations
+    gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: { trigger: item, start: 'top 80%' },
+            opacity: 0, x: -50, duration: 0.8, delay: i * 0.1
         });
-        item.addEventListener('mouseleave', () => {
-            item.style.transform = 'translateX(0)';
-            item.style.color = ''; // Retour à la couleur par défaut
-            item.classList.remove('neon-glow');
+    });
+
+    // Section animations
+    gsap.utils.toArray('section > div > h2').forEach(title => {
+        gsap.from(title, {
+            scrollTrigger: { trigger: title, start: 'top 85%' },
+            opacity: 0, y: 30, duration: 0.6
         });
     });
 }
 
-// Création d'une infobulle de compétence
-function createSkillTooltip(skill) {
-    const tooltip = document.createElement('div');
-    tooltip.className = 'skill-tooltip bg-blue-600 text-white p-2 rounded absolute hidden';
-    tooltip.textContent = `Skill: ${skill}`;
-    document.body.appendChild(tooltip);
-    return tooltip;
-}
-
-// Gestion de l'affichage des infobulles de compétences
-function handleSkillTooltip() {
-    const skillItems = document.querySelectorAll('.skill-item');
-    skillItems.forEach(item => {
-        const tooltip = createSkillTooltip(item.dataset.skill);
-        item.addEventListener('mouseenter', (e) => {
-            const rect = item.getBoundingClientRect();
-            tooltip.style.left = `${rect.right + 10}px`;
-            tooltip.style.top = `${rect.top}px`;
-            tooltip.classList.remove('hidden');
+// 3D Project Cards
+function setupProjectCards() {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            gsap.to(card, {rotationY: 5, scale: 1.05, duration: 0.3});
         });
-        item.addEventListener('mouseleave', () => {
-            tooltip.classList.add('hidden');
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, {rotationY: 0, scale: 1, duration: 0.3});
         });
     });
 }
 
-// Gestion de l'affichage des certificats
-function handleCertificateDisplay() {
+// Skills Radar Chart
+function setupSkillsRadar() {
+    const ctx = document.getElementById('skillsRadar');
+    if (ctx && !window.skillsChart) {
+        window.skillsChart = new Chart(ctx.getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: ['Python', 'ML/DL', 'Big Data', 'SQL', 'Visualization', 'Soft Skills'],
+                datasets: [{
+                    label: 'Proficiency',
+                    data: [95, 85, 75, 85, 80, 80],
+                    borderColor: '#007bff',
+                    backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#007bff',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#007bff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { stepSize: 20 },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: '#e0e0e0' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+}
+
+// Certificate Gallery
+function setupCertificateGallery() {
+    const certButtons = document.querySelectorAll('.view-cert');
     const modal = document.getElementById('certModal');
-    const certViewer = document.getElementById('certViewer');
-    const closeModal = document.getElementById('closeModal');
-    const viewButtons = document.querySelectorAll('.view-cert');
+    const iframe = document.getElementById('certFrame');
 
-    viewButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const certPath = button.getAttribute('data-cert');
-            certViewer.src = certPath;
+    certButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const certPath = btn.getAttribute('data-cert');
+            iframe.src = certPath;
             modal.classList.remove('hidden');
+            gsap.from(modal, {opacity: 0, scale: 0.8, duration: 0.3});
         });
     });
 
-    closeModal.addEventListener('click', () => {
-        modal.classList.add('hidden');
-        certViewer.src = '';
-    });
-
-    window.addEventListener('click', (e) => {
+    // Close modal
+    modal.addEventListener('click', (e) => {
         if (e.target === modal) {
             modal.classList.add('hidden');
-            certViewer.src = '';
         }
     });
 }
 
-// Animation des expériences
-function animateExperiences() {
-    const experiences = document.querySelectorAll('#experiences .right-timeline, #experiences .left-timeline');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-fadeIn');
-                observer.unobserve(entry.target);
-            }
+// Animated Language Bars
+function setupLanguageBars() {
+    const languageCards = document.querySelectorAll('.language-card');
+    languageCards.forEach(card => {
+        gsap.from(card, {
+            scrollTrigger: { trigger: card, start: 'top 85%' },
+            opacity: 0, y: 30, duration: 0.6
         });
-    }, { threshold: 0.1 });
-
-    experiences.forEach(exp => {
-        observer.observe(exp);
     });
 }
 
-// Animation du texte de l'en-tête
-function animateHeaderText() {
-    typeWriter('name', 80);
-    setTimeout(() => typeWriter('title', 40), 2000);
-    setTimeout(() => typeWriter('quote', 60), 4000);
-}
+// Contact Form
+function setupContactForm() {
+    const form = document.querySelector('#contact form');
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
 
-// Fonction pour animer le texte lettre par lettre
-function typeWriter(elementId, speed = 100) {
-    const element = document.getElementById(elementId);
-    const text = element.getAttribute('data-text');
-    element.innerHTML = '';
-    let i = 0;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
 
-    // Add cursor
-    const cursor = document.createElement('span');
-    cursor.className = 'cursor';
-    cursor.textContent = '|';
-    element.appendChild(cursor);
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                });
 
-    function type() {
-        if (i < text.length) {
-            cursor.remove();
-            element.innerHTML += text.charAt(i);
-            element.appendChild(cursor);
-            i++;
-            setTimeout(type, speed);
-        } else {
-            // Blink cursor after typing is done
-            setInterval(() => {
-                cursor.style.visibility = cursor.style.visibility === 'hidden' ? 'visible' : 'hidden';
-            }, 500);
-        }
-    }
-
-    type();
-}
-
-// Configuration des particules
-function setupParticles() {
-    particlesJS.load('particles-js', 'particles.json', function() {
-        console.log('particles.js loaded');
-    });
-}
-
-// Configuration du parallax
-function setupParallax() {
-    const parallaxImage = document.querySelector('.parallax-image');
-    if (parallaxImage) {
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            parallaxImage.style.transform = `translateY(${rate}px)`;
-        });
-    }
-}
-
-// Animation des barres de compétences
-function animateSkillBars() {
-    const skillItems = document.querySelectorAll('.skill-item');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const level = entry.target.getAttribute('data-level');
-                const fill = entry.target.querySelector('.skill-fill');
-                if (fill) {
-                    fill.style.width = level + '%';
+                if (response.ok) {
+                    gsap.to(form, {opacity: 0, duration: 0.3, onComplete: () => {
+                        form.innerHTML = '<p class="text-green-400 text-center text-xl">Message sent successfully!</p>';
+                        gsap.to(form, {opacity: 1, duration: 0.3});
+                    }});
+                } else {
+                    throw new Error('Failed to send message');
                 }
-                observer.unobserve(entry.target);
+            } catch (error) {
+                submitBtn.textContent = 'Error - Try Again';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
             }
         });
-    }, { threshold: 0.5 });
-
-    skillItems.forEach(item => {
-        observer.observe(item);
-    });
+    }
 }
 
-// Configuration des boutons flottants
-function setupFloatingButtons() {
-    const backToTop = document.getElementById('backToTop');
-    const floatingContact = document.getElementById('floatingContact');
+// Theme Toggle
+function setupThemeToggle() {
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
 
-    // Back to top
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            backToTop.classList.remove('opacity-0');
-            backToTop.classList.add('opacity-100');
-        } else {
-            backToTop.classList.remove('opacity-100');
-            backToTop.classList.add('opacity-0');
+            const icon = themeToggle.querySelector('i');
+            icon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+
+            // Animate theme change
+            gsap.to(body, {opacity: 0.8, duration: 0.2, yoyo: true, repeat: 1});
+        });
+    }
+}
+
+// Preloader
+function setupPreloader() {
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            gsap.to(preloader, {
+                opacity: 0,
+                duration: 0.5,
+                onComplete: () => preloader.style.display = 'none'
+            });
         }
     });
-
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Floating contact
-    floatingContact.addEventListener('click', () => {
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    });
 }
 
-// Mise en évidence des sections dans la navigation
-function setupSectionHighlights() {
-    const sections = document.querySelectorAll('main section');
-    const navLinks = document.querySelectorAll('nav a');
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (window.pageYOffset >= sectionTop - 60) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('text-cyan-400');
-            if (link.getAttribute('href').includes(current)) {
-                link.classList.add('text-cyan-400');
-            }
-        });
-    });
-}
-
-// Initialisation au chargement du DOM
 document.addEventListener('DOMContentLoaded', initializeAll);

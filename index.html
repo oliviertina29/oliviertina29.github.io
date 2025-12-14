@@ -3,679 +3,494 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio de TINA Djara Olivier</title>
+    <title>TINA Djara Olivier - Data Scientist & Python Developer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        :root {
+            --primary-blue: #007bff;
+            --accent-green: #00ff00;
+            --dark-bg: #0a0a0a;
+            --gray-bg: #1a1a1a;
+            --light-text: #e0e0e0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --border-glow: 0 0 10px var(--primary-blue);
+        }
+        [data-theme="dark"] {
+            --dark-bg: #0a0a0a;
+            --gray-bg: #1a1a1a;
+            --light-text: #e0e0e0;
+        }
+        [data-theme="light"] {
+            --dark-bg: #f8f9fa;
+            --gray-bg: #e9ecef;
+            --light-text: #212529;
+            --card-bg: rgba(0, 0, 0, 0.05);
+            --glass-bg: rgba(0, 0, 0, 0.1);
+        }
         body {
             font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-            color: #e0e0e0;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
         }
         h1, h2, h3 {
             font-family: 'Orbitron', sans-serif;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeIn {
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-        .skill-item {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        .skill-tooltip {
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeIn {
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-        @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-        }
-        @keyframes slideInFromRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        .animate-fadeIn {
-            animation: fadeIn 1s ease-out forwards;
-        }
-        .animate-slideInFromRight {
-            animation: slideInFromRight 1s ease-out forwards;
-        }
-        .delay-200 {
-            animation-delay: 200ms;
-        }
-        .delay-400 {
-            animation-delay: 400ms;
-        }
-        .bg-grid-pattern {
-        background-image:
-            linear-gradient(to right, rgba(0,255,255,0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0,255,255,0.1) 1px, transparent 1px);
-        background-size: 20px 20px;
-        }
-        .contact-link {
-            transition: transform 0.3s ease;
-        }
-        .contact-link:hover {
-            transform: translateY(-2px);
-        }
-        @keyframes expand {
-        0% { width: 0; }
-        100% { width: 100%; }
-        }
-        .animate-expand {
-            animation: expand 1.5s ease-out forwards;
-        }
         .glassmorphism {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--glass-bg);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--border-glow), 0 8px 32px rgba(0, 0, 0, 0.3);
         }
         .neon-glow {
-            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+            box-shadow: var(--border-glow);
         }
         .neon-text {
-            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+            text-shadow: 0 0 10px var(--primary-blue);
         }
-        .cursor {
-            color: #00ffff;
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-        .animate-gradient {
-            background-size: 400% 400%;
-            animation: gradientShift 8s ease infinite;
-        }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .parallax-container {
-            overflow: hidden;
-        }
-        .parallax-image {
-            transition: transform 0.1s ease-out;
-        }
-        .project-card {
+        .card-3d {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
         }
-        .project-card:hover {
-            transform: rotateY(5deg) scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 123, 255, 0.3);
         }
-        .skill-bar {
-            width: 100%;
-            height: 8px;
-            background-color: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            border-left: 3px solid var(--primary-blue);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            box-shadow: var(--border-glow);
+        }
+        .radar-chart {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
             overflow: hidden;
-            margin-top: 5px;
         }
-        .skill-fill {
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        .immersive-contact {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .contact-form-3d {
+            transform: rotateY(10deg);
+            transition: transform 0.3s ease;
+        }
+        .contact-form-3d:hover {
+            transform: rotateY(0deg);
+        }
+        .floating-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: var(--border-glow);
+        }
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, #00ffff, #ff00ff);
-            border-radius: 4px;
-            transition: width 1.5s ease;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--glass-bg);
+            border-top: 5px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
-<body>
-    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
-    <header class="bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white p-8 shadow-lg neon-glow animate-gradient">
-        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
-            <div>
-                <h1 id="name" class="text-4xl font-bold font-mono" data-text="TINA Djara Olivier"></h1>
-                <p id="title" class="text-xl mt-2 font-mono" data-text="Data Scientist | Python Developer"></p>
-                <p id="quote" class="text-xl mt-2 font-mono" data-text="I can make your data tell a story"></p>
-            </div>
-            <nav class="mt-4 md:mt-0 text-lg font-bold">
-                <a href="#presentation" class="mx-2 hover:text-blue-200 transition-colors duration-300">Presentation</a>
-                <a href="#cursus-academic" class="mx-2 hover:text-blue-200 transition-colors duration-300">Education</a>
-                <a href="#experiences" class="mx-2 hover:text-blue-200 transition-colors duration-300">Experiences</a>
-                <a href="#projets" class="mx-2 hover:text-blue-200 transition-colors duration-300">Projects</a>
-                <a href="#contact" class="mx-2 hover:text-blue-200 transition-colors duration-300">Contact</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container mx-auto mt-8 p-4">
-        <section id="presentation" class="mb-12 glassmorphism rounded-lg shadow-md p-6 overflow-hidden relative">
-            <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
-            <div class="flex flex-col md:flex-row items-center relative z-10">
-                <div class="md:w-2/5 mb-6 md:mb-0 transform hover:scale-125 transition-transform duration-300 parallax-container">
-                    <div class="relative group">
-                        <img src="images/av.jpeg" alt="TINA Djara Olivier" class="rounded-lg w-64 h-64 object-cover mx-auto shadow-lg parallax-image">
-                        <div class="absolute inset-0 bg-blue-600 opacity-0 transition-opacity duration-300 rounded-lg"></div>
-                    </div>
-                </div>
-                <div class="md:w-3/5 md:pl-8">
-                    <h2 class="text-3xl font-semibold mb-4 text-cyan-400 neon-text animate-fadeIn">About Me</h2>
-                    <p class="text-lg mb-4 animate-slideInFromRight">I'm <span class="font-semibold text-blue-600">TINA Djara Olivier</span>, a recently graduated Data Scientist with an MSc in Quantitative and Financial Modeling, specializing in Data Engineering. My academic journey has equipped me with a robust foundation in AI, Big Data technologies, and advanced analytical techniques.</p>
-                    <p class="text-lg mb-4 animate-slideInFromRight delay-200">With expertise in data science, big data technologies, and programming, I'm adept at leveraging tools like Python, SQL, Hadoop, and Apache Spark to extract valuable insights from complex datasets. My skills span from exploratory data analysis and machine learning to natural language processing and business intelligence. I'm passionate about applying these skills to solve real-world problems and drive innovation in data science.</p>
-                    <p class="text-lg mb-4 animate-slideInFromRight delay-400">Don't hesitate to reach out if you're looking for a dedicated data professional to contribute to your team or project!</p>
-                    <div class="mt-6 flex flex-wrap animate-fadeIn delay-400">
-                        <a href="mailto:Olivier.Djara@um6p.ma" class="contact-link mr-4 mb-2 flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-300">
-                            <i class="fas fa-envelope mr-2 text-xl"></i> Olivier.Djara@um6p.ma
-                        </a>
-                        <p class="contact-link mr-4 mb-2 flex items-center text-gray-700">
-                            <i class="fas fa-phone mr-2 text-xl"></i> +212 631-648689
-                        </p>
-                        <a href="https://github.com/oliviertina29" target="_blank" class="contact-link mr-4 mb-2 flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-300">
-                            <i class="fab fa-github mr-2 text-xl"></i> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" class="contact-link mb-2 flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-300">
-                            <i class="fab fa-linkedin mr-2 text-xl"></i> LinkedIn
-                        </a>
-                    </div>
-                    <button id="moreBtn" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded transition duration-300 ease-in-out transform hover:scale-105">
-                        More About Me
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Nouvelle section pour plus d'informations -->
-        <section id="more-about-me" class="mb-12 glassmorphism rounded-lg shadow-md p-6 hidden">
-            <!-- <h2 class="text-3xl font-semibold mb-6 text-blue-600 text-center">More About Me</h2> -->
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-300">
-                <div class="space-y-6">
-                    <div>
-                        <h3 class="text-2xl font-medium text-cyan-400 neon-text mb-3">Community Involvement</h3>
-                        <p class="text-gray-300">Beyond academics, I believe strongly in cultivating leadership and personal growth through active participation in extracurricular activities. As 
-                            <span class="font-bold">Deputy Secretary General</span> of the 
-                            <span class="font-bold">International Students Club</span> (2022-2023) and 
-                            <span class="font-bold">Head of the Event Committee</span> at the 
-                            <span class="font-bold">IST&T Student Office</span> (2022-2023), I have led initiatives that brought together diverse student communities, fostering inclusion and collaboration. Additionally, my experience teaching mathematics to international students with the 
-                            <span class="font-bold">Africa Leaders Club</span> (2021-2022) and serving as 
-                            <span class="font-bold">Secretary General</span> of the 
-                            <span class="font-bold">Association of Students and Trainees of Mali</span> (2017-2018) allowed me to refine my leadership, communication, and team-building skills. These roles have played a pivotal part in shaping my personal and professional growth, reinforcing my belief that leadership and community involvement are vital to a well-rounded education.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-medium text-cyan-400 neon-text mb-3">Hobbies</h3>
-                        <p class="text-gray-300">  In my free time, I enjoy a variety of activities that keep me both mentally and physically active. I have a passion for <span class="font-bold">scientific documentaries</span> and <span class="font-bold">psychology</span>, which allow me to stay curious and continuously learn. I also love <span class="font-bold">swimming</span> to stay fit and energized. In addition, I play several <span class="font-bold">musical instruments</span> such as the <span class="font-bold">bass guitar</span>, <span class="font-bold">keyboard</span>, and <span class="font-bold">drums</span>, which give me a creative outlet. Lastly, I deeply value <span class="font-bold">traveling</span> and spending quality time with my <span class="font-bold">family and friends</span>.</p>
-                    </div>
-                </div>
-                <div class="space-y-6">
-                    <img src="images/1W3A7165.JPG" alt="Community Involvement" class="w-full h-64 object-cover rounded-lg shadow-md">
-                    <img src="images/h4.png" alt="Photography Hobby" class="w-full h-64 object-cover rounded-lg shadow-md">
-                </div>
-            </div>
-            
-            
-            <div class="mt-8">
-                <!-- <h3 class="text-2xl font-medium text-blue-600 mb-3">My Journey in Data Science</h3> -->
-                <div class="max-w-3xl mx-auto">  <!-- Ajout d'une largeur maximale et centrage -->
-                    <div class="relative" style="padding-top: 56.25%;">  <!-- 16:9 Aspect Ratio -->
-                        <video 
-                            class="absolute top-0 left-0 w-full h-full rounded-lg shadow-md" 
-                            controls
-                            preload="metadata"
-                        >
-                            <source src="images/v1.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="cursus-academic" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-6 text-cyan-400 neon-text text-center">Academic Background</h2>
-            <div class="space-y-8">
-                <div class="flex flex-col md:flex-row items-center md:items-start">
-                    <div class="md:w-1/4 mb-4 md:mb-0 md:mr-6">
-                        <a href="https://www.um6p.ma/" target="_blank" rel="noopener noreferrer">
-                            <img src="images/um6p.png" alt="UM6P Logo" class="w-32 h-32 object-contain mx-auto hover:opacity-80 transition-opacity">
-                        </a>                    
-                    </div>
-                    <div class="md:w-3/4">
-                        <h3 class="text-2xl font-medium text-cyan-400 neon-text">MSc in Quantitative and Financial Modeling</h3>
-                        <p class="text-lg text-cyan-400">Mohamed VI Polytechnic University, College of Computing & Africa Business School</p>
-                        <p class="text-gray-400 mb-2">2022-2024 | Benguerir, Morocco</p>
-                        <ul class="list-disc list-inside text-gray-400 space-y-1">
-                            <li>Specialization in Data Engineering</li>
-                            <li>Machine Learning, Deep Learning, Big Data technologies</li>
-                            <li>Database management, Data warehouse, Business Intelligence</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="flex flex-col md:flex-row items-center md:items-start">
-                    <div class="md:w-1/4 mb-4 md:mb-0 md:mr-6">
-                        <a href="http://www.uh1.ac.ma/" target="_blank" rel="noopener noreferrer">
-                            <img src="images/uhp.png" alt="Hassan 1st University Logo" class="w-32 h-32 object-contain mx-auto hover:opacity-80 transition-opacity">
-                        </a>
-                    </div>
-                    <div class="md:w-3/4">
-                        <h3 class="text-2xl font-medium text-cyan-400 neon-text">Bachelor in Applied Mathematics</h3>
-                        <p class="text-lg text-cyan-400">Hassan 1st University, Faculty of Science and Technology</p>
-                        <p class="text-gray-400 mb-2">2018-2021 | Settat, Morocco</p>
-                        <ul class="list-disc list-inside text-gray-400 space-y-1">
-                            <li>Statistics and probability</li>
-                            <li>Calculus, linear algebra and partial differential equations</li>
-                            <li>Object-oriented programming and Mathematical modeling</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experiences" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-8 text-cyan-400 neon-text text-center">Professional Experience</h2>
-            <div class="space-y-8">
-                <!-- Expérience 1 -->
-                <div class="container mx-auto flex flex-col md:flex-row justify-between items-center bg-gray-50 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
-                    <div class="md:w-3/5 md:pl-8">
-                        <div class="flex items-center mb-4">
-                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
-                                <span class="text-xl font-bold">1</span>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-cyan-400 neon-text">Data Science Intern</h3>
-                                <p class="text-lg text-cyan-400">UM6P - Analytics Lab | Rabat</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 mb-4">03/2024 - 09/2024</p>
-                        <ul class="list-disc list-inside text-gray-400 space-y-2">
-                            <li>Analysis of satellite images using QGIS</li>
-                            <li>Literature review on images segmentation and edge detection models</li>
-                            <li>Satellite imagery-based parcel segmentation and delineation</li>
-                            <li>Implementation of segmentation models (Unet, Linknet, FPN)</li>
-                        </ul>
-                    </div>
-                    <div class="md:w-2/5 mb-6 md:mb-0 transform hover:scale-105 transition-transform duration-300">
-                        <div class="relative group">
-                            <img src="images/im_int.png" alt="TINA Djara Olivier" class="rounded-lg w-128 h-64 object-cover mx-auto shadow-lg">
-                            <div class="absolute inset-0 bg-blue-600 opacity-0 transition-opacity duration-300 rounded-lg"></div>
-                        </div>
-                    </div>
-                </div>
-        
-                <!-- Expérience 2 -->
-                <div class="container mx-auto flex flex-col md:flex-row justify-between items-center bg-gray-50 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
-                    <div class="md:w-3/5 md:pl-8">
-                        <div class="flex items-center mb-4">
-                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
-                                <span class="text-xl font-bold">2</span>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-cyan-400 neon-text">Data Science Intern</h3>
-                                <p class="text-lg text-cyan-400">AI Movement | Rabat</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 mb-4">07/2023 - 09/2023</p>
-                        <ul class="list-disc list-inside text-gray-400 space-y-2">
-                            <li>Litterature review and SOTA  on Knowledge Graphs for diagnosis</li>
-                            <li>Knowledge graph modeling with Neo4j</li>
-                            <li>Implementation of link prediction models</li>
-                        </ul>
-                    </div>
-                    <div class="md:w-2/5 mb-6 md:mb-0 transform hover:scale-105 transition-transform duration-300">
-                        <div class="relative group">
-                            <img src="images/grp_int.png" alt="TINA Djara Olivier" class="rounded-lg w-128 h-64 object-cover mx-auto shadow-lg">
-                            <div class="absolute inset-0 bg-blue-600 opacity-0 transition-opacity duration-300 rounded-lg"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projets" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-6 text-cyan-400 neon-text text-center">Academic and Personal Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Projet 1 -->
-                <div class="bg-gray-50 rounded-lg p-4 shadow project-card">
-                    <a href="https://github.com/oliviertina29/reputation-tracker" target="_blank" rel="noopener noreferrer" class="block relative overflow-hidden rounded-lg">
-                        <h3 class="text-xl font-medium text-cyan-400 neon-text mb-2">Big Data Architecture for Product Reputation Monitoring</h3>
-                        <img src="images/bd_proj.png" alt="Project 1" class="w-full h-48 object-cover rounded-lg mb-4 transition-all duration-300">
-                        <div class="absolute inset-0 bg-cyan-500 bg-opacity-80 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg">
-                            <span class="text-white font-bold text-lg">View Project</span>
-                        </div>
-                    </a>
-                    <p class="text-gray-600 mb-2">10/2023 - 01/2024</p>
-                    <p class="text-gray-700">Developed a scalable big data architecture for monitoring product reputation across various online platforms, utilizing web scraping techniques and API integrations.</p>
-                </div>
-        
-                <!-- Projet 2 -->
-                <div class="bg-gray-50 rounded-lg p-4 shadow project-card">
-                    <a href="https://github.com/oliviertina29/MLops-for-covid-19-detection" target="_blank" rel="noopener noreferrer" class="block relative overflow-hidden rounded-lg">
-                        <h3 class="text-xl font-medium text-cyan-400 neon-text mb-2">MLOps for COVID-19 Detection from X-ray Images</h3>
-                        <img src="images/mlops.png" alt="Project 2" class="w-full h-48 object-cover rounded-lg mb-4 transition-all duration-300">
-                        <div class="absolute inset-0 bg-purple-500 bg-opacity-80 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg">
-                            <span class="text-white font-bold text-lg">View Project</span>
-                        </div>
-                    </a>
-                    <p class="text-gray-600 mb-2">04/2023 - 07/2023</p>
-                    <p class="text-gray-700">Implemented an MLOps pipeline for COVID-19 detection using X-ray images, incorporating transfer learning techniques and MLflow for model tracking and versioning.</p>
-                </div>
-        
-                <!-- Projet 3 -->
-                <div class="bg-gray-50 rounded-lg p-4 shadow project-card">
-                    <a href="https://github.com/oliviertina29/ats" target="_blank" rel="noopener noreferrer" class="block relative overflow-hidden rounded-lg">
-                        <h3 class="text-xl font-medium text-cyan-400 neon-text mb-2"> Applicant Tracking System </h3>
-                        <img src="images/at.png" alt="Project 3" class="w-full h-48 object-cover rounded-lg mb-4 transition-all duration-300">
-                        <div class="absolute inset-0 bg-pink-500 bg-opacity-80 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg">
-                            <span class="text-white font-bold text-lg">View Project</span>
-                        </div>
-                    </a>
-                    <p class="text-gray-600 mb-2">08/2024 - In progress</p>
-                    <p class="text-gray-700">The Applicant Tracking System (ATS) is a web application designed to efficiently manage job applications. The project consists of a Backend: Developed with Flask, this component provides a RESTful API to manage candidate data and a Frontend: Built using Streamlit, this component provides a user-friendly interface to interact with the data.</p>
-                </div>
-        
-                <!-- Projet 4 -->
-                <div class="bg-gray-50 rounded-lg p-4 shadow project-card">
-                    <a href="https://careercenterdashboard.streamlit.app/" target="_blank" rel="noopener noreferrer" class="block relative overflow-hidden rounded-lg">
-                        <h3 class="text-xl font-medium text-cyan-400 neon-text mb-2">Student Employability Monitoring Dashboard</h3>
-                        <img src="images/dash_proj.png" alt="Project 4" class="w-full h-48 object-cover rounded-lg mb-4 transition-all duration-300">
-                        <div class="absolute inset-0 bg-green-500 bg-opacity-80 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg">
-                            <span class="text-white font-bold text-lg">View Project</span>
-                        </div>
-                    </a>
-                    <p class="text-gray-600 mb-2">07/2024 - 08/2024</p>
-                    <p class="text-gray-700">Welcome to the interactive dashboard for tracking student employability at the UM6P Career Center. This tool provides a detailed view of placement rates by sector, market trends, center performance, and stakeholder satisfaction scores. This dashboard is developed with fictious data.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="competences" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-6 text-cyan-400 neon-text text-center">Technical Skills</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="skill-category">
-                    <h3 class="text-xl font-medium text-cyan-400 neon-text mb-3">Data Science</h3>
-                    <ul class="space-y-2">
-                        <li class="skill-item text-gray-300" data-skill="Exploratory Data Analysis" data-level="90">Exploratory Data Analysis <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Data Preprocessing" data-level="85">Data Preprocessing <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Machine Learning" data-level="80">Machine Learning <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Deep Learning" data-level="75">Deep Learning <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Natural Language Processing" data-level="70">Natural Language Processing <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3 class="text-xl font-medium text-cyan-400 neon-text mb-3">Big Data</h3>
-                    <ul class="space-y-2">
-                        <li class="skill-item text-gray-300" data-skill="Hadoop" data-level="75">Hadoop <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Apache Spark" data-level="80">Apache Spark <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Kafka" data-level="70">Kafka <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Data Modeling" data-level="85">Data Modeling <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Business Intelligence" data-level="90">Business Intelligence <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3 class="text-xl font-medium text-cyan-400 neon-text mb-3">Programming & Tools</h3>
-                    <ul class="space-y-2">
-                        <li class="skill-item text-gray-300" data-skill="Python" data-level="95">Python <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="SQL" data-level="90">SQL <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Docker" data-level="70">Docker <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Git" data-level="85">Git <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                        <li class="skill-item text-gray-300" data-skill="Power BI" data-level="80">Power BI <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="certifications" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-6 text-cyan-400 neon-text text-center">Certifications</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow">
-                    <img src="images/C1.png" alt="AWS Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">Becoming a specialist of Artificial Intelligence and Machine Learning</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by LinkedIn Learning</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/Devenir specialiste de lintelligence artificielle et du machine learning.pdf">View Certificate</button>
-                </div>
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow">
-                    <img src="images/C2.png" alt="Huawei Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">HCIE-Big Data-Data Mining V2.0</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by Huawei</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/HUAWEI HCIE Data Mining.pdf">View Certificate</button>
-                </div>
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow">
-                    <img src="images/C3.png" alt="Coursera Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">Artificial Intelligence for All</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by Coursera</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/Certificat l_IA pour tous.pdf">View Certificate</button>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow">
-                    <img src="images/pydev.png" alt="AWS Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">Becoming a Python Developer</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by LinkedIn Learning</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/CertificateOfCompletion_Devenir developpeur  developpeuse Python.pdf">View Certificate</button>
-                </div>
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow ">
-                    <img src="images/yw_dbms.png" alt="Huawei Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">Data Management and Analysis Course</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by Huawei</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/HUAWEI DBMS.pdf">View Certificate</button>
-                </div>
-                <div class="certification-card bg-gray-50 rounded-lg p-4 shadow hover:shadow-md transition-shadow">
-                    <img src="images/sks.png" alt="Coursera Certification" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <h3 class="text-lg font-medium text-cyan-400 neon-text mb-2">Mastering the most in-demand soft skills</h3>
-                    <p class="text-sm text-gray-600 mb-4">Issued by LinkedIn L</p>
-                    <button class="view-cert bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded" data-cert="images/Certificats/Certificats/Maitriser les soft skills les plus demandees.pdf">View Certificate</button>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Modal pour afficher le certificat -->
-        <div id="certModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
-            <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
-                <div class="mt-3 text-center">
-                    <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalTitle">Certificate</h3>
-                    <div class="mt-2 px-7 py-3">
-                        <iframe id="certViewer" class="w-full h-96" src="" frameborder="0"></iframe>
-                    </div>
-                    <div class="items-center px-4 py-3">
-                        <button id="closeModal" class="px-4 py-2 bg-blue-500 text-white text-base font-medium rounded-md shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300">
-                            Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <section id="langues" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-6 text-cyan-400 neon-text text-center">Language Proficiency</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="language-item bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-flag-usa text-2xl text-blue-500 mr-3"></i>
-                        <span class="text-xl font-medium text-gray-800">English</span>
-                    </div>
-                    <div class="relative pt-1">
-                        <div class="flex mb-2 items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-blue-600 bg-blue-200">
-                                    Fluent
-                                </span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs font-semibold inline-block text-blue-600">
-                                    80%
-                                </span>
-                            </div>
-                        </div>
-                        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-blue-200">
-                            <div style="width:80%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-blue-500 animate-expand"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="language-item bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-flag text-2xl text-blue-500 mr-3"></i>
-                        <span class="text-xl font-medium text-gray-800">French</span>
-                    </div>
-                    <div class="relative pt-1">
-                        <div class="flex mb-2 items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-blue-600 bg-blue-200">
-                                    Fluent
-                                </span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs font-semibold inline-block text-blue-600">
-                                    95%
-                                </span>
-                            </div>
-                        </div>
-                        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-blue-200">
-                            <div style="width:95%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-blue-500 animate-expand"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="language-item bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-language text-2xl text-blue-500 mr-3"></i>
-                        <span class="text-xl font-medium text-gray-800">Bambara</span>
-                    </div>
-                    <div class="relative pt-1">
-                        <div class="flex mb-2 items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-green-600 bg-green-200">
-                                    Native
-                                </span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs font-semibold inline-block text-green-600">
-                                    100%
-                                </span>
-                            </div>
-                        </div>
-                        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-green-200">
-                            <div style="width:100%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500 animate-expand"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="language-item bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div class="flex items-center mb-3">
-                        <i class="fas fa-language text-2xl text-blue-500 mr-3"></i>
-                        <span class="text-xl font-medium text-gray-800">Bomu</span>
-                    </div>
-                    <div class="relative pt-1">
-                        <div class="flex mb-2 items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-green-600 bg-green-200">
-                                    Native
-                                </span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs font-semibold inline-block text-green-600">
-                                    100%
-                                </span>
-                            </div>
-                        </div>
-                        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-green-200">
-                            <div style="width:100%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500 animate-expand"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="mb-12 glassmorphism rounded-lg shadow-md p-6">
-            <h2 class="text-3xl font-semibold mb-4 text-cyan-400 neon-text text-center">Contact Me</h2>
-            <form action="https://formspree.io/f/xayzeqpy" method="POST">
-                <div class="mb-4">
-                    <label for="name" class="block text-gray-300 text-sm font-bold mb-2">Name:</label>
-                    <input type="text" id="name" name="name" placeholder="your name here" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                </div>
-                <div class="mb-4">
-                    <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="your email adress here" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-                </div>
-                <div class="mb-6">
-                    <label for="message" class="block text-gray-300 text-sm font-bold mb-2">Message:</label>
-                    <textarea id="message" name="message" placeholder="your message here" rows="4" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required></textarea>
-                </div>
-                <div class="flex items-center justify-between">
-                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
-                        Send Message
-                    </button>
-                </div>
-            </form>
-        </section>
-    </main>
-
-    <!-- Floating Buttons -->
-    <div class="fixed bottom-6 right-6 flex flex-col space-y-4 z-50">
-        <button id="backToTop" class="bg-cyan-500 hover:bg-cyan-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 opacity-0">
-            <i class="fas fa-arrow-up"></i>
-        </button>
-        <button id="floatingContact" class="bg-purple-500 hover:bg-purple-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110">
-            <i class="fas fa-envelope"></i>
-        </button>
+<body data-theme="dark">
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader"></div>
     </div>
 
-    <footer class="bg-gradient-to-r from-cyan-500 to-purple-600 text-white p-4 mt-8 neon-glow">
-        <div class="container mx-auto flex justify-center items-center">
-            <div class="flex items-center space-x-4">
-                <a href="https://github.com/oliviertina29" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/djara-olivier-tina-455bab1b2/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://twitter.com/DjaraTina" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-twitter"></i>
-                </a>
+    <!-- Floating Navigation -->
+    <nav class="floating-nav glassmorphism">
+        <a href="#hero" class="nav-link px-4 py-2 text-sm neon-text">Home</a>
+        <a href="#timeline" class="nav-link px-4 py-2 text-sm">Timeline</a>
+        <a href="#projects" class="nav-link px-4 py-2 text-sm">Projects</a>
+        <a href="#skills" class="nav-link px-4 py-2 text-sm">Skills</a>
+        <a href="#certs" class="nav-link px-4 py-2 text-sm">Certs</a>
+        <a href="#contact" class="nav-link px-4 py-2 text-sm">Contact</a>
+        <button id="themeToggle" class="px-4 py-2 text-sm">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div id="particles-js" class="absolute inset-0 z-0"></div>
+        <div class="container mx-auto text-center z-10 glassmorphism p-8 rounded-lg max-w-4xl">
+            <img src="images/avatar.jpg" alt="Profile" class="w-32 h-32 rounded-full mx-auto mb-6 neon-glow">
+            <h1 class="text-5xl font-bold neon-text mb-4" data-text="TINA Djara Olivier">TINA Djara Olivier</h1>
+            <p class="text-2xl mb-6 neon-text">Data Scientist | Python Developer</p>
+            <p class="text-lg mb-8 italic">"Building intelligent solutions for tomorrow's challenges"</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="stat-card glassmorphism p-4 rounded">
+                    <h3 class="text-2xl font-bold neon-text">MSc Graduate</h3>
+                    <p>Quantitative & Financial Modeling</p>
+                </div>
+                <div class="stat-card glassmorphism p-4 rounded">
+                    <h3 class="text-2xl font-bold neon-text">2+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-card glassmorphism p-4 rounded">
+                    <h3 class="text-2xl font-bold neon-text">10+</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-card glassmorphism p-4 rounded">
+                    <h3 class="text-2xl font-bold neon-text">6</h3>
+                    <p>Certifications</p>
+                </div>
             </div>
-            <p class="mx-4 text-sm">&copy; 2025 TINA Djara Olivier. All rights reserved.</p>
-            <div class="flex items-center space-x-4">
-                <a href="https://www.facebook.com/olivier.tina.56/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-facebook"></i>
-                </a>
-                <a href="https://www.instagram.com/olivier_tina/?hl=fr" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://www.tiktok.com/@oliviertina23" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-200 transition-colors duration-300">
-                    <i class="fab fa-tiktok"></i>
-                </a>
+            <button id="moreBtn" class="bg-primary-blue hover:bg-blue-600 text-white px-6 py-3 rounded-full neon-glow transition-all">Learn More</button>
+        </div>
+    </section>
+
+    <!-- More About Me Modal -->
+    <div id="more-about-me" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="glassmorphism max-w-4xl max-h-[80vh] overflow-y-auto rounded-lg p-8">
+            <h2 class="text-3xl font-bold neon-text mb-6">More About Me</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 neon-text">Community Involvement</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-users text-primary-blue mr-2"></i>Active member of UM6P Data Science Club</li>
+                        <li><i class="fas fa-handshake text-primary-blue mr-2"></i>Participant in AI for Good initiatives</li>
+                        <li><i class="fas fa-globe text-primary-blue mr-2"></i>Contributor to open-source ML projects</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 neon-text">Hobbies & Interests</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-gamepad text-primary-blue mr-2"></i>Video games and strategy simulations</li>
+                        <li><i class="fas fa-music text-primary-blue mr-2"></i>Electronic music production</li>
+                        <li><i class="fas fa-camera text-primary-blue mr-2"></i>Photography and digital art</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-xl font-semibold mb-4 neon-text">Personal Video</h3>
+                <video src="images/v1.mp4" controls class="w-full rounded-lg"></video>
+            </div>
+            <button onclick="document.getElementById('more-about-me').classList.add('hidden')" class="mt-6 bg-primary-blue hover:bg-blue-600 text-white px-6 py-3 rounded-full">Close</button>
+        </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-gray-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">My Journey</h2>
+            <div class="max-w-4xl mx-auto space-y-12">
+                <!-- Education -->
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-semibold neon-text mb-2">MSc in Quantitative and Financial Modeling</h3>
+                    <p class="text-primary-blue mb-4">UM6P University, Morocco (2022-2024)</p>
+                    <p class="mb-4">Specialization in Data Engineering with focus on AI/ML applications in finance.</p>
+                    <ul class="list-disc pl-6 space-y-1 mb-4">
+                        <li>Advanced Machine Learning and Deep Learning</li>
+                        <li>Big Data Technologies (Hadoop, Spark)</li>
+                        <li>Financial Modeling and Risk Analysis</li>
+                        <li>Python for Data Science and Engineering</li>
+                    </ul>
+                    <img src="images/um6p.png" alt="UM6P Logo" class="w-24 h-24 rounded-full neon-glow inline-block">
+                </div>
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-semibold neon-text mb-2">BSc in Computer Science</h3>
+                    <p class="text-primary-blue mb-4">UM6P University, Morocco (2019-2022)</p>
+                    <p class="mb-4">Foundation in software engineering and data structures.</p>
+                    <img src="images/um6p.png" alt="UM6P Logo" class="w-24 h-24 rounded-full neon-glow inline-block">
+                </div>
+                <!-- Experience -->
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-semibold neon-text mb-2">Data Science Intern</h3>
+                    <p class="text-primary-blue mb-4">Tech Company, Morocco (Summer 2023)</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Developed ML models for predictive analytics</li>
+                        <li>Implemented data pipelines using Python and SQL</li>
+                        <li>Collaborated on dashboard development with Tableau</li>
+                    </ul>
+                    <img src="images/dash_proj.png" alt="Internship Image" class="w-32 h-32 rounded-lg mt-4 neon-glow">
+                </div>
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-semibold neon-text mb-2">Python Developer Intern</h3>
+                    <p class="text-primary-blue mb-4">Startup, Morocco (Summer 2022)</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Built backend APIs with Flask and Django</li>
+                        <li>Integrated databases (MongoDB, PostgreSQL)</li>
+                        <li>Contributed to open-source repositories</li>
+                    </ul>
+                    <img src="images/pydev.png" alt="Internship Image" class="w-32 h-32 rounded-lg mt-4 neon-glow">
+                </div>
             </div>
         </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
+                    <img src="images/mlops.png" alt="MLOps Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold neon-text mb-2">MLOps Pipeline</h3>
+                    <p class="mb-4">Automated ML workflow with CI/CD integration using Docker and Kubernetes.</p>
+                    <a href="https://github.com/oliviertina29/mlops-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
+                    <img src="images/bd_proj.png" alt="Big Data Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold neon-text mb-2">Big Data Analytics</h3>
+                    <p class="mb-4">Real-time data processing with Spark and Kafka for e-commerce analytics.</p>
+                    <a href="https://github.com/oliviertina29/bigdata-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
+                    <img src="images/ats_proj.png" alt="ATS Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold neon-text mb-2">AI-Powered ATS</h3>
+                    <p class="mb-4">Resume parsing and candidate matching system using NLP and ML.</p>
+                    <a href="https://github.com/oliviertina29/ats-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
+                    <img src="images/dash_proj.png" alt="Dashboard Project" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold neon-text mb-2">Interactive Dashboard</h3>
+                    <p class="mb-4">Real-time analytics dashboard built with React and D3.js.</p>
+                    <a href="https://github.com/oliviertina29/dashboard-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">Technical Skills</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="skills-category glassmorphism p-6 rounded-lg">
+                    <h3 class="text-2xl font-semibold neon-text mb-4">Data Science</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-chart-line text-primary-blue mr-2"></i>Machine Learning: 85%</li>
+                        <li><i class="fas fa-brain text-primary-blue mr-2"></i>Deep Learning: 80%</li>
+                        <li><i class="fas fa-database text-primary-blue mr-2"></i>Data Analysis: 90%</li>
+                    </ul>
+                </div>
+                <div class="skills-category glassmorphism p-6 rounded-lg">
+                    <h3 class="text-2xl font-semibold neon-text mb-4">Big Data</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-server text-primary-blue mr-2"></i>Spark: 75%</li>
+                        <li><i class="fas fa-cloud text-primary-blue mr-2"></i>Hadoop: 70%</li>
+                        <li><i class="fas fa-bolt text-primary-blue mr-2"></i>Kafka: 65%</li>
+                    </ul>
+                </div>
+                <div class="skills-category glassmorphism p-6 rounded-lg">
+                    <h3 class="text-2xl font-semibold neon-text mb-4">Programming & Tools</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fab fa-python text-primary-blue mr-2"></i>Python: 95%</li>
+                        <li><i class="fas fa-code text-primary-blue mr-2"></i>SQL: 85%</li>
+                        <li><i class="fas fa-chart-bar text-primary-blue mr-2"></i>Tableau: 80%</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12">
+                <canvas id="skillsRadar" class="radar-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certs" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">Certifications</h2>
+            <div class="masonry-grid">
+                <div class="masonry-item">
+                    <img src="images/C1.png" alt="HCIE Data Mining" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">HUAWEI HCIE Data Mining</h3>
+                        <p class="text-sm mb-2">Issued by Huawei</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/HUAWEI HCIE Data Mining.pdf">View</button>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="images/C2.png" alt="Machine Learning" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">Machine Learning Specialization</h3>
+                        <p class="text-sm mb-2">Issued by Simplilearn</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/ML Simplilearn.pdf">View</button>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="images/C3.png" alt="AI for All" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">Artificial Intelligence for All</h3>
+                        <p class="text-sm mb-2">Issued by Coursera</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/Certificat l_IA pour tous.pdf">View</button>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="images/pydev.png" alt="Python Developer" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">Becoming a Python Developer</h3>
+                        <p class="text-sm mb-2">Issued by LinkedIn Learning</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/CertificateOfCompletion_Devenir developpeur  developpeuse Python.pdf">View</button>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="images/yw_dbms.png" alt="DBMS Course" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">Data Management and Analysis Course</h3>
+                        <p class="text-sm mb-2">Issued by Huawei</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/HUAWEI DBMS.pdf">View</button>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="images/sks.png" alt="Soft Skills" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold neon-text mb-2">Mastering the most in-demand soft skills</h3>
+                        <p class="text-sm mb-2">Issued by LinkedIn Learning</p>
+                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/Maitriser les soft skills les plus demandees.pdf">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="py-20 bg-gray-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">Language Proficiency</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="language-card glassmorphism p-6 rounded-lg text-center">
+                    <i class="fas fa-flag-usa text-3xl text-primary-blue mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">English</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-primary-blue h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <span class="text-sm">90%</span>
+                </div>
+                <div class="language-card glassmorphism p-6 rounded-lg text-center">
+                    <i class="fas fa-flag-fr text-3xl text-primary-blue mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">French</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-primary-blue h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <span class="text-sm">85%</span>
+                </div>
+                <div class="language-card glassmorphism p-6 rounded-lg text-center">
+                    <i class="fas fa-flag text-3xl text-primary-blue mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Arabic</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-primary-blue h-2 rounded-full" style="width: 95%"></div>
+                    </div>
+                    <span class="text-sm">95%</span>
+                </div>
+                <div class="language-card glassmorphism p-6 rounded-lg text-center">
+                    <i class="fas fa-language text-3xl text-primary-blue mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Spanish</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                        <div class="bg-primary-blue h-2 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <span class="text-sm">60%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center neon-text mb-12">Get In Touch</h2>
+            <div class="immersive-contact max-w-2xl mx-auto">
+                <div class="contact-form-3d glassmorphism p-8 rounded-lg">
+                    <form action="https://formspree.io/f/xayzeqpy" method="POST" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-semibold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-blue hover:bg-blue-600 text-white py-3 rounded neon-glow transition-all">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <p class="mb-4">Or connect with me on social media:</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://www.linkedin.com/in/djara-olivier-tina-455bab1b2/" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/DjaraTina" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-twitter"></i></a>
+                    <a href="https://github.com/oliviertina29" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-bg text-center py-8 neon-glow">
+        <p>&copy; 2024 TINA Djara Olivier. All rights reserved.</p>
+        <p class="text-sm mt-2">olivier.djara@um6p.ma</p>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+    <!-- Certificate Modal -->
+    <div id="certModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="glassmorphism max-w-4xl max-h-[80vh] overflow-auto rounded-lg">
+            <iframe id="certFrame" class="w-full h-96 border-0"></iframe>
+            <button onclick="document.getElementById('certModal').classList.add('hidden')" class="mt-4 bg-primary-blue hover:bg-blue-600 text-white px-6 py-2 rounded">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="new_script.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@0.2.28/bundled/lenis.js"></script>
-    <script>
-        const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
-        direction: 'vertical', // vertical, horizontal
-        gestureDirection: 'vertical', // vertical, horizontal, both
-        smooth: true,
-        mouseMultiplier: 1,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-        })
-        //get scroll value
-        lenis.on('scroll', ({ scroll, limit, velocity, direction, progress }) => {
-        console.log({ scroll, limit, velocity, direction, progress })
-        })
-        function raf(time) {
-        lenis.raf(time)
-        requestAnimationFrame(raf)
-        }
-        requestAnimationFrame(raf)
-    </script>
 </body>
 </html>
