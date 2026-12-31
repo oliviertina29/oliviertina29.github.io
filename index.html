@@ -1,496 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TINA Djara Olivier - Data Scientist & Python Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
-            --primary-blue: #007bff;
-            --accent-green: #00ff00;
-            --dark-bg: #0a0a0a;
-            --gray-bg: #1a1a1a;
-            --light-text: #e0e0e0;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --border-glow: 0 0 10px var(--primary-blue);
-        }
-        [data-theme="dark"] {
-            --dark-bg: #0a0a0a;
-            --gray-bg: #1a1a1a;
-            --light-text: #e0e0e0;
-        }
-        [data-theme="light"] {
-            --dark-bg: #f8f9fa;
-            --gray-bg: #e9ecef;
-            --light-text: #212529;
-            --card-bg: rgba(0, 0, 0, 0.05);
-            --glass-bg: rgba(0, 0, 0, 0.1);
-        }
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: var(--dark-bg);
-            color: var(--light-text);
-            transition: all 0.3s ease;
-        }
-        h1, h2, h3 {
-            font-family: 'Orbitron', sans-serif;
-        }
-        .glassmorphism {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: var(--border-glow), 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-        .neon-glow {
-            box-shadow: var(--border-glow);
-        }
-        .neon-text {
-            text-shadow: 0 0 10px var(--primary-blue);
-        }
-        .card-3d {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            transform-style: preserve-3d;
-        }
-        .card-3d:hover {
-            transform: translateY(-10px) rotateX(5deg);
-            box-shadow: 0 20px 40px rgba(0, 123, 255, 0.3);
-        }
-        .timeline-item {
-            position: relative;
-            padding-left: 40px;
-            border-left: 3px solid var(--primary-blue);
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -7px;
-            top: 0;
-            width: 14px;
-            height: 14px;
-            background: var(--primary-blue);
-            border-radius: 50%;
-            box-shadow: var(--border-glow);
-        }
-        .radar-chart {
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        .masonry-grid {
-            column-count: 3;
-            column-gap: 1rem;
-        }
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 1rem;
-            background: var(--card-bg);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        @media (max-width: 768px) {
-            .masonry-grid {
-                column-count: 1;
-            }
-        }
-        .immersive-contact {
-            perspective: 1000px;
-            transform-style: preserve-3d;
-        }
-        .contact-form-3d {
-            transform: rotateY(10deg);
-            transition: transform 0.3s ease;
-        }
-        .contact-form-3d:hover {
-            transform: rotateY(0deg);
-        }
-        .floating-nav {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border-radius: 50px;
-            padding: 10px;
-            box-shadow: var(--border-glow);
-        }
-        .preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--dark-bg);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
-        }
-        .loader {
-            width: 50px;
-            height: 50px;
-            border: 5px solid var(--glass-bg);
-            border-top: 5px solid var(--primary-blue);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Djara Olivier TINA | Data Analyst and Data Scientist</title>
+  <meta name="description" content="Data Analyst at Orange Money Sierra Leone. Machine learning, computer vision and data engineering.">
+  <meta property="og:title" content="Djara Olivier TINA | Data Analyst and Data Scientist">
+  <meta property="og:image" content="https://oliviertina29.github.io/images/portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5eff'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(_){}</script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="dark">
-    <!-- Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="loader"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#main">Djara Olivier <b>TINA</b></a>
+      <nav id="nav" aria-label="Main"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+      <button id="theme" class="ghost" type="button">Light</button>
+      <button id="menu" class="ghost" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
-
-    <!-- Floating Navigation -->
-    <nav class="floating-nav glassmorphism">
-        <a href="#hero" class="nav-link px-4 py-2 text-sm neon-text">Home</a>
-        <a href="#timeline" class="nav-link px-4 py-2 text-sm">Timeline</a>
-        <a href="#projects" class="nav-link px-4 py-2 text-sm">Projects</a>
-        <a href="#skills" class="nav-link px-4 py-2 text-sm">Skills</a>
-        <a href="#certs" class="nav-link px-4 py-2 text-sm">Certs</a>
-        <a href="#contact" class="nav-link px-4 py-2 text-sm">Contact</a>
-        <button id="themeToggle" class="px-4 py-2 text-sm">
-            <i class="fas fa-moon"></i>
-        </button>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div id="particles-js" class="absolute inset-0 z-0"></div>
-        <div class="container mx-auto text-center z-10 glassmorphism p-8 rounded-lg max-w-4xl">
-            <img src="images/avatar.jpg" alt="Profile" class="w-32 h-32 rounded-full mx-auto mb-6 neon-glow">
-            <h1 class="text-5xl font-bold neon-text mb-4" data-text="TINA Djara Olivier">TINA Djara Olivier</h1>
-            <p class="text-2xl mb-6 neon-text">Data Scientist | Python Developer</p>
-            <p class="text-lg mb-8 italic">"Building intelligent solutions for tomorrow's challenges"</p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div class="stat-card glassmorphism p-4 rounded">
-                    <h3 class="text-2xl font-bold neon-text">MSc Graduate</h3>
-                    <p>Quantitative & Financial Modeling</p>
-                </div>
-                <div class="stat-card glassmorphism p-4 rounded">
-                    <h3 class="text-2xl font-bold neon-text">2+</h3>
-                    <p>Years Experience</p>
-                </div>
-                <div class="stat-card glassmorphism p-4 rounded">
-                    <h3 class="text-2xl font-bold neon-text">10+</h3>
-                    <p>Projects Completed</p>
-                </div>
-                <div class="stat-card glassmorphism p-4 rounded">
-                    <h3 class="text-2xl font-bold neon-text">6</h3>
-                    <p>Certifications</p>
-                </div>
-            </div>
-            <button id="moreBtn" class="bg-primary-blue hover:bg-blue-600 text-white px-6 py-3 rounded-full neon-glow transition-all">Learn More</button>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div>
+          <h1>Djara Olivier TINA</h1>
+          <p class="role">Data Analyst at Orange Money Sierra Leone</p>
+          <p class="lead">I turn large-scale telecom, mobile money and agricultural data into models, tools and decisions, with a background in applied mathematics, data engineering and deep learning.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn alt" href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn alt" href="https://github.com/oliviertina29" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
+        <img class="portrait" src="images/portrait.jpg" alt="Portrait of Djara Olivier TINA" width="720" height="721">
+      </div>
     </section>
-
-    <!-- More About Me Modal -->
-    <div id="more-about-me" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
-        <div class="glassmorphism max-w-4xl max-h-[80vh] overflow-y-auto rounded-lg p-8">
-            <h2 class="text-3xl font-bold neon-text mb-6">More About Me</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-xl font-semibold mb-4 neon-text">Community Involvement</h3>
-                    <ul class="space-y-2">
-                        <li><i class="fas fa-users text-primary-blue mr-2"></i>Active member of UM6P Data Science Club</li>
-                        <li><i class="fas fa-handshake text-primary-blue mr-2"></i>Participant in AI for Good initiatives</li>
-                        <li><i class="fas fa-globe text-primary-blue mr-2"></i>Contributor to open-source ML projects</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold mb-4 neon-text">Hobbies & Interests</h3>
-                    <ul class="space-y-2">
-                        <li><i class="fas fa-gamepad text-primary-blue mr-2"></i>Video games and strategy simulations</li>
-                        <li><i class="fas fa-music text-primary-blue mr-2"></i>Electronic music production</li>
-                        <li><i class="fas fa-camera text-primary-blue mr-2"></i>Photography and digital art</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="mt-6">
-                <h3 class="text-xl font-semibold mb-4 neon-text">Personal Video</h3>
-                <video src="images/v1.mp4" controls class="w-full rounded-lg"></video>
-            </div>
-            <button onclick="document.getElementById('more-about-me').classList.add('hidden')" class="mt-6 bg-primary-blue hover:bg-blue-600 text-white px-6 py-3 rounded-full">Close</button>
-        </div>
-    </div>
-
-    <!-- Timeline Section -->
-    <section id="timeline" class="py-20 bg-gray-bg">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">My Journey</h2>
-            <div class="max-w-4xl mx-auto space-y-12">
-                <!-- Education -->
-                <div class="timeline-item">
-                    <h3 class="text-2xl font-semibold neon-text mb-2">MSc in Quantitative and Financial Modeling</h3>
-                    <p class="text-primary-blue mb-4">UM6P University, Morocco (2022-2024)</p>
-                    <p class="mb-4">Specialization in Data Engineering with focus on AI/ML applications in finance.</p>
-                    <ul class="list-disc pl-6 space-y-1 mb-4">
-                        <li>Advanced Machine Learning and Deep Learning</li>
-                        <li>Big Data Technologies (Hadoop, Spark)</li>
-                        <li>Financial Modeling and Risk Analysis</li>
-                        <li>Python for Data Science and Engineering</li>
-                    </ul>
-                    <img src="images/um6p.png" alt="UM6P Logo" class="w-24 h-24 rounded-full neon-glow inline-block">
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-2xl font-semibold neon-text mb-2">BSc in Computer Science</h3>
-                    <p class="text-primary-blue mb-4">UM6P University, Morocco (2019-2022)</p>
-                    <p class="mb-4">Foundation in software engineering and data structures.</p>
-                    <img src="images/um6p.png" alt="UM6P Logo" class="w-24 h-24 rounded-full neon-glow inline-block">
-                </div>
-                <!-- Experience -->
-                <div class="timeline-item">
-                    <h3 class="text-2xl font-semibold neon-text mb-2">Data Science Intern</h3>
-                    <p class="text-primary-blue mb-4">Tech Company, Morocco (Summer 2023)</p>
-                    <ul class="list-disc pl-6 space-y-1">
-                        <li>Developed ML models for predictive analytics</li>
-                        <li>Implemented data pipelines using Python and SQL</li>
-                        <li>Collaborated on dashboard development with Tableau</li>
-                    </ul>
-                    <img src="images/dash_proj.png" alt="Internship Image" class="w-32 h-32 rounded-lg mt-4 neon-glow">
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-2xl font-semibold neon-text mb-2">Python Developer Intern</h3>
-                    <p class="text-primary-blue mb-4">Startup, Morocco (Summer 2022)</p>
-                    <ul class="list-disc pl-6 space-y-1">
-                        <li>Built backend APIs with Flask and Django</li>
-                        <li>Integrated databases (MongoDB, PostgreSQL)</li>
-                        <li>Contributed to open-source repositories</li>
-                    </ul>
-                    <img src="images/pydev.png" alt="Internship Image" class="w-32 h-32 rounded-lg mt-4 neon-glow">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
-                    <img src="images/mlops.png" alt="MLOps Project" class="w-full h-48 object-cover rounded-lg mb-4">
-                    <h3 class="text-xl font-semibold neon-text mb-2">MLOps Pipeline</h3>
-                    <p class="mb-4">Automated ML workflow with CI/CD integration using Docker and Kubernetes.</p>
-                    <a href="https://github.com/oliviertina29/mlops-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
-                    <img src="images/bd_proj.png" alt="Big Data Project" class="w-full h-48 object-cover rounded-lg mb-4">
-                    <h3 class="text-xl font-semibold neon-text mb-2">Big Data Analytics</h3>
-                    <p class="mb-4">Real-time data processing with Spark and Kafka for e-commerce analytics.</p>
-                    <a href="https://github.com/oliviertina29/bigdata-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
-                    <img src="images/ats_proj.png" alt="ATS Project" class="w-full h-48 object-cover rounded-lg mb-4">
-                    <h3 class="text-xl font-semibold neon-text mb-2">AI-Powered ATS</h3>
-                    <p class="mb-4">Resume parsing and candidate matching system using NLP and ML.</p>
-                    <a href="https://github.com/oliviertina29/ats-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-                <div class="project-card card-3d glassmorphism p-6 rounded-lg">
-                    <img src="images/dash_proj.png" alt="Dashboard Project" class="w-full h-48 object-cover rounded-lg mb-4">
-                    <h3 class="text-xl font-semibold neon-text mb-2">Interactive Dashboard</h3>
-                    <p class="mb-4">Real-time analytics dashboard built with React and D3.js.</p>
-                    <a href="https://github.com/oliviertina29/dashboard-project" target="_blank" class="text-primary-blue hover:neon-text">View on GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-bg">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">Technical Skills</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div class="skills-category glassmorphism p-6 rounded-lg">
-                    <h3 class="text-2xl font-semibold neon-text mb-4">Data Science</h3>
-                    <ul class="space-y-2">
-                        <li><i class="fas fa-chart-line text-primary-blue mr-2"></i>Machine Learning: 85%</li>
-                        <li><i class="fas fa-brain text-primary-blue mr-2"></i>Deep Learning: 80%</li>
-                        <li><i class="fas fa-database text-primary-blue mr-2"></i>Data Analysis: 90%</li>
-                    </ul>
-                </div>
-                <div class="skills-category glassmorphism p-6 rounded-lg">
-                    <h3 class="text-2xl font-semibold neon-text mb-4">Big Data</h3>
-                    <ul class="space-y-2">
-                        <li><i class="fas fa-server text-primary-blue mr-2"></i>Spark: 75%</li>
-                        <li><i class="fas fa-cloud text-primary-blue mr-2"></i>Hadoop: 70%</li>
-                        <li><i class="fas fa-bolt text-primary-blue mr-2"></i>Kafka: 65%</li>
-                    </ul>
-                </div>
-                <div class="skills-category glassmorphism p-6 rounded-lg">
-                    <h3 class="text-2xl font-semibold neon-text mb-4">Programming & Tools</h3>
-                    <ul class="space-y-2">
-                        <li><i class="fab fa-python text-primary-blue mr-2"></i>Python: 95%</li>
-                        <li><i class="fas fa-code text-primary-blue mr-2"></i>SQL: 85%</li>
-                        <li><i class="fas fa-chart-bar text-primary-blue mr-2"></i>Tableau: 80%</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="mt-12">
-                <canvas id="skillsRadar" class="radar-chart"></canvas>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section id="certs" class="py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">Certifications</h2>
-            <div class="masonry-grid">
-                <div class="masonry-item">
-                    <img src="images/C1.png" alt="HCIE Data Mining" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">HUAWEI HCIE Data Mining</h3>
-                        <p class="text-sm mb-2">Issued by Huawei</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/HUAWEI HCIE Data Mining.pdf">View</button>
-                    </div>
-                </div>
-                <div class="masonry-item">
-                    <img src="images/C2.png" alt="Machine Learning" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">Machine Learning Specialization</h3>
-                        <p class="text-sm mb-2">Issued by Simplilearn</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/ML Simplilearn.pdf">View</button>
-                    </div>
-                </div>
-                <div class="masonry-item">
-                    <img src="images/C3.png" alt="AI for All" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">Artificial Intelligence for All</h3>
-                        <p class="text-sm mb-2">Issued by Coursera</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/Certificat l_IA pour tous.pdf">View</button>
-                    </div>
-                </div>
-                <div class="masonry-item">
-                    <img src="images/pydev.png" alt="Python Developer" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">Becoming a Python Developer</h3>
-                        <p class="text-sm mb-2">Issued by LinkedIn Learning</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/CertificateOfCompletion_Devenir developpeur  developpeuse Python.pdf">View</button>
-                    </div>
-                </div>
-                <div class="masonry-item">
-                    <img src="images/yw_dbms.png" alt="DBMS Course" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">Data Management and Analysis Course</h3>
-                        <p class="text-sm mb-2">Issued by Huawei</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/HUAWEI DBMS.pdf">View</button>
-                    </div>
-                </div>
-                <div class="masonry-item">
-                    <img src="images/sks.png" alt="Soft Skills" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold neon-text mb-2">Mastering the most in-demand soft skills</h3>
-                        <p class="text-sm mb-2">Issued by LinkedIn Learning</p>
-                        <button class="view-cert bg-primary-blue hover:bg-blue-600 text-white py-1 px-3 rounded text-sm" data-cert="images/Certificats/Certificats/Maitriser les soft skills les plus demandees.pdf">View</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Languages Section -->
-    <section class="py-20 bg-gray-bg">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">Language Proficiency</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="language-card glassmorphism p-6 rounded-lg text-center">
-                    <i class="fas fa-flag-usa text-3xl text-primary-blue mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">English</h3>
-                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
-                        <div class="bg-primary-blue h-2 rounded-full" style="width: 90%"></div>
-                    </div>
-                    <span class="text-sm">90%</span>
-                </div>
-                <div class="language-card glassmorphism p-6 rounded-lg text-center">
-                    <i class="fas fa-flag-fr text-3xl text-primary-blue mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">French</h3>
-                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
-                        <div class="bg-primary-blue h-2 rounded-full" style="width: 85%"></div>
-                    </div>
-                    <span class="text-sm">85%</span>
-                </div>
-                <div class="language-card glassmorphism p-6 rounded-lg text-center">
-                    <i class="fas fa-flag text-3xl text-primary-blue mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">Arabic</h3>
-                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
-                        <div class="bg-primary-blue h-2 rounded-full" style="width: 95%"></div>
-                    </div>
-                    <span class="text-sm">95%</span>
-                </div>
-                <div class="language-card glassmorphism p-6 rounded-lg text-center">
-                    <i class="fas fa-language text-3xl text-primary-blue mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2">Spanish</h3>
-                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
-                        <div class="bg-primary-blue h-2 rounded-full" style="width: 60%"></div>
-                    </div>
-                    <span class="text-sm">60%</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center neon-text mb-12">Get In Touch</h2>
-            <div class="immersive-contact max-w-2xl mx-auto">
-                <div class="contact-form-3d glassmorphism p-8 rounded-lg">
-                    <form action="https://formspree.io/f/xayzeqpy" method="POST" class="space-y-4">
-                        <div>
-                            <label for="name" class="block text-sm font-semibold mb-2">Name</label>
-                            <input type="text" id="name" name="name" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-semibold mb-2">Email</label>
-                            <input type="email" id="email" name="email" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-semibold mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" required class="w-full p-3 rounded bg-card-bg border border-gray-600 focus:border-primary-blue focus:outline-none"></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-primary-blue hover:bg-blue-600 text-white py-3 rounded neon-glow transition-all">Send Message</button>
-                    </form>
-                </div>
-            </div>
-            <div class="text-center mt-8">
-                <p class="mb-4">Or connect with me on social media:</p>
-                <div class="flex justify-center space-x-6">
-                    <a href="https://www.linkedin.com/in/djara-olivier-tina-455bab1b2/" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://twitter.com/DjaraTina" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-twitter"></i></a>
-                    <a href="https://github.com/oliviertina29" target="_blank" class="text-2xl hover:neon-glow transition-all"><i class="fab fa-github"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-bg text-center py-8 neon-glow">
-        <p>&copy; 2024 TINA Djara Olivier. All rights reserved.</p>
-        <p class="text-sm mt-2">olivier.djara@um6p.ma</p>
-    </footer>
-
-    <!-- Certificate Modal -->
-    <div id="certModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
-        <div class="glassmorphism max-w-4xl max-h-[80vh] overflow-auto rounded-lg">
-            <iframe id="certFrame" class="w-full h-96 border-0"></iframe>
-            <button onclick="document.getElementById('certModal').classList.add('hidden')" class="mt-4 bg-primary-blue hover:bg-blue-600 text-white px-6 py-2 rounded">Close</button>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="new_script.js"></script>
+    <section id="experience"><div class="wrap">
+      <h2>Experience</h2>
+      <div class="jobs">
+        <article class="job">
+          <p class="when">Aug 2026 – Present</p>
+          <div>
+            <h3>Data Analyst</h3>
+            <p class="org">Orange Money Sierra Leone <span>Freetown, Sierra Leone</span></p>
+            <ul class="points"><li>Led an end-to-end data-mining study of the Orange Money data warehouse, covering customers, the distribution network and merchants, to support management decisions.</li><li>Deliver strategic analyses to the CEO and management.</li><li>Automated business reporting, financial controls and bank reconciliation in Python, cutting out manual Excel work.</li><li>Built customer analytics: an RFM segmentation dashboard, a churn prediction model and campaign targeting.</li><li>Strengthened data governance with a KPI dictionary and a product catalogue.</li></ul>
+            <ul class="tags"><li>Python</li><li>Hive</li><li>Streamlit</li><li>Churn</li><li>RFM</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="when">Apr 2026 – Jun 2026</p>
+          <div>
+            <h3>Data Scientist, Internship</h3>
+            <p class="org">Orange Mali <span>Bamako, Mali</span></p>
+            <ul class="points"><li>Developed an end-to-end machine learning pipeline predicting customers likely to use competitor SIM cards.</li><li>Compared CatBoost, XGBoost, Random Forest, SVM and Logistic Regression, with SHAP to identify the key business drivers.</li><li>Deployed a Streamlit decision-support tool for the marketing team.</li></ul>
+            <ul class="tags"><li>CatBoost</li><li>XGBoost</li><li>SHAP</li><li>Streamlit</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="when">Jan 2025 – Apr 2026</p>
+          <div>
+            <h3>Research Scholar, Internship</h3>
+            <p class="org">ICRISAT <span>Bamako, Mali</span></p>
+            <ul class="points"><li>Assessed the sustainability of long-term agricultural experiments in N’Tarla (Mali) and Sadoré (Niger).</li><li>Analysed and visualised agronomic indicators to evaluate soil fertility and yield sustainability.</li><li>Developed a mobile application for early plant disease detection using computer vision and deep learning.</li><li>Contributed to scientific writing, workshop reports and concept notes.</li></ul>
+            <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Flutter</li><li>Statistics</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="when">Mar 2024 – Sep 2024</p>
+          <div>
+            <h3>Data Scientist, Internship</h3>
+            <p class="org">Analytics Lab, UM6P <span>Rabat, Morocco</span></p>
+            <ul class="points"><li>Delimited agricultural plots from satellite imagery.</li><li>Reviewed the literature on satellite image segmentation and edge detection.</li><li>Implemented segmentation models (U-Net, LinkNet, FPN) and analysed imagery in QGIS.</li></ul>
+            <ul class="tags"><li>U-Net</li><li>LinkNet</li><li>FPN</li><li>QGIS</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="when">Jul 2023 – Sep 2023</p>
+          <div>
+            <h3>Data Science Intern</h3>
+            <p class="org">AI Movement <span>Rabat, Morocco</span></p>
+            <ul class="points"><li>Established the state of the art on knowledge graphs for diagnosis.</li><li>Modelled knowledge graphs with Neo4j and node embedding techniques.</li><li>Implemented link prediction models for maintenance data labeling.</li></ul>
+            <ul class="tags"><li>Neo4j</li><li>Node embeddings</li><li>Link prediction</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="when">Apr 2021 – Jun 2021</p>
+          <div>
+            <h3>Research Internship</h3>
+            <p class="org">FST Settat <span>Settat, Morocco</span></p>
+            <ul class="points"><li>Studied regression in massive data analysis.</li></ul>
+            <ul class="tags"><li>R</li></ul>
+          </div>
+        </article>
+      </div>
+    </div></section>
+    <section id="education" class="band"><div class="wrap">
+      <h2>Education</h2>
+      <div class="grid two">
+        <article class="card edu">
+          <img src="images/um6p.png" alt="" loading="lazy">
+          <div>
+            <p class="when">2022 – 2024</p>
+            <h3>MSc in Quantitative and Financial Modeling</h3>
+            <p class="track">Data Engineering track</p>
+            <p class="org">Mohammed VI Polytechnic University (UM6P), Morocco</p>
+            <p>Machine learning, deep learning, NLP, stochastic modeling, high performance computing, big data technologies and MLOps.</p>
+          </div>
+        </article>
+        <article class="card edu">
+          <img src="images/uhp.png" alt="" loading="lazy">
+          <div>
+            <p class="when">2018 – 2021</p>
+            <h3>Bachelor in Applied Mathematics</h3>
+            
+            <p class="org">Hassan 1st University, FST Settat, Morocco</p>
+            <p>Probability, statistics, numerical analysis, linear algebra, scientific computing and object-oriented programming.</p>
+          </div>
+        </article>
+      </div>
+    </div></section>
+    <section id="projects"><div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid three">
+        <a class="card project" href="https://github.com/oliviertina29/Mobile_App_for_plant_disease_detection" target="_blank" rel="noopener">
+          <h3>CropDoctor</h3>
+          <p>Mobile app that identifies crop diseases from a photo with a TensorFlow Lite model, then suggests treatments.</p>
+          <ul class="tags"><li>Flutter</li><li>TensorFlow Lite</li><li>Generative AI</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+        <a class="card project" href="https://github.com/oliviertina29/IA-bambara" target="_blank" rel="noopener">
+          <h3>IA Bamanankan na</h3>
+          <p>Short videos explaining technology and AI in Bambara, produced by an automated pipeline: speech synthesis, animation and export.</p>
+          <ul class="tags"><li>Text-to-speech</li><li>GitHub Actions</li><li>Education</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+        <a class="card project" href="https://github.com/oliviertina29/MLops-for-covid-19-detection" target="_blank" rel="noopener">
+          <h3>COVID-19 detection from X-rays</h3>
+          <p>Transfer learning on chest X-rays (VGG-16, DenseNet169) with MLOps practices and experiment tracking.</p>
+          <ul class="tags"><li>MLflow</li><li>Transfer learning</li><li>CNN</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+        <a class="card project" href="https://github.com/oliviertina29/Employability-Monitoring-Dashboard" target="_blank" rel="noopener">
+          <h3>Student employability dashboard</h3>
+          <p>Interactive dashboard for the UM6P Career Center: placement rates, forecasts, market trends and satisfaction.</p>
+          <ul class="tags"><li>Streamlit</li><li>Forecasting</li><li>Data viz</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+        <a class="card project" href="https://github.com/oliviertina29/ats" target="_blank" rel="noopener">
+          <h3>Applicant tracking system</h3>
+          <p>Web application for managing job applications, with a REST API and a dashboard interface.</p>
+          <ul class="tags"><li>Flask</li><li>Streamlit</li><li>Docker</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+        <a class="card project" href="https://github.com/oliviertina29/reputation-tracker" target="_blank" rel="noopener">
+          <h3>Product reputation monitoring</h3>
+          <p>Big data architecture collecting multi-source reviews, with BERT and DistilBERT fine-tuned for sentiment analysis.</p>
+          <ul class="tags"><li>Airflow</li><li>Spark</li><li>Kafka</li><li>BERT</li></ul>
+          <span class="go">View on GitHub</span>
+        </a>
+      </div>
+    </div></section>
+    <section id="skills" class="band"><div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill"><h3>Programming</h3><ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>Matlab</li></ul></div>
+        <div class="skill"><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>CatBoost</li><li>XGBoost</li><li>SHAP</li><li>Hugging Face</li></ul></div>
+        <div class="skill"><h3>Computer vision and GIS</h3><ul class="tags"><li>U-Net</li><li>LinkNet</li><li>FPN</li><li>Satellite imagery</li><li>QGIS</li></ul></div>
+        <div class="skill"><h3>Graphs</h3><ul class="tags"><li>Neo4j</li><li>Cypher</li><li>Node embeddings</li><li>Link prediction</li></ul></div>
+        <div class="skill"><h3>Big data and MLOps</h3><ul class="tags"><li>Spark</li><li>Kafka</li><li>Airflow</li><li>Hive</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>Streamlit</li></ul></div>
+        <div class="skill"><h3>Languages</h3><ul class="tags"><li>English (fluent)</li><li>French (fluent)</li><li>Bambara (native)</li><li>Bomu (native)</li></ul></div>
+      </div>
+    </div></section>
+    <section id="certifications"><div class="wrap">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li><div><h3>HCIE-Big Data-Data Mining Course</h3><p>Huawei</p></div><p class="when">Oct 2022</p><a href="images/Certificats/Certificats/HUAWEI%20HCIE%20Data%20Mining.pdf" target="_blank" rel="noopener" aria-label="View certificate: HCIE-Big Data-Data Mining Course">View</a></li>
+        <li><div><h3>Data Management and Analysis Course</h3><p>Huawei</p></div><p class="when">Oct 2022</p><a href="images/Certificats/Certificats/HUAWEI%20DBMS.pdf" target="_blank" rel="noopener" aria-label="View certificate: Data Management and Analysis Course">View</a></li>
+        <li><div><h3>Introduction to TelcoCloud: Towards Cloud-native Telecom</h3><p>LabLabee</p></div><p class="when">Dec 2026</p></li>
+        <li><div><h3>Design Telco Cloud Integration with CI/CD</h3><p>LabLabee</p></div><p class="when">Dec 2026</p></li>
+        <li><div><h3>Telco Containers with Docker</h3><p>LabLabee</p></div><p class="when">Sep 2026</p></li>
+        <li><div><h3>Digital and Geospatial Technologies for Agricultural Monitoring and Decision Support</h3><p>ICRISAT</p></div><p class="when">Mar 2026</p></li>
+        <li><div><h3>From Indicator to Map with ArcGIS</h3><p>CEFED</p></div><p class="when">Dec 2025</p></li>
+        <li><div><h3>Designing and Implementing a Monitoring and Evaluation System</h3><p>Agence Française de Développement</p></div><p class="when">Dec 2025</p><a href="https://mooc-campus.afd.fr/admin/tool/certificate/index.php?code=5764067578DT" target="_blank" rel="noopener" aria-label="View certificate: Designing and Implementing a Monitoring and Evaluation System">View</a></li>
+        <li><div><h3>Becoming a Python Developer</h3><p>LinkedIn Learning</p></div><p class="when">Sep 2024</p><a href="https://www.linkedin.com/learning/certificates/cfa05a6607d790502fd3bdb976192bce4f1e1665d3755f5d91353e163f345db8/" target="_blank" rel="noopener" aria-label="View certificate: Becoming a Python Developer">View</a></li>
+        <li><div><h3>Become a Specialist in AI and Machine Learning</h3><p>LinkedIn Learning</p></div><p class="when">Mar 2022</p><a href="https://www.linkedin.com/learning/certificates/974e4353b486c06ebc4a324537273296abf39b70d8e3a3763712ff047634b9db/" target="_blank" rel="noopener" aria-label="View certificate: Become a Specialist in AI and Machine Learning">View</a></li>
+        <li><div><h3>Machine Learning</h3><p>Simplilearn</p></div><p class="when">Mar 2022</p><a href="images/Certificats/Certificats/ML%20Simplilearn.pdf" target="_blank" rel="noopener" aria-label="View certificate: Machine Learning">View</a></li>
+        <li><div><h3>AI for Everyone</h3><p>DeepLearning.AI, Coursera</p></div><p class="when">Dec 2021</p><a href="images/Certificats/Certificats/Certificat%20l_IA%20pour%20tous.pdf" target="_blank" rel="noopener" aria-label="View certificate: AI for Everyone">View</a></li>
+      </ul>
+      <p class="more"><a href="https://www.linkedin.com/in/djara-olivier-tina/details/certifications/" target="_blank" rel="noopener">See the full list on LinkedIn</a></p>
+    </div></section>
+    <section id="community" class="band"><div class="wrap split">
+      <h2>Community</h2>
+      <div>
+        <h3>Applied Machine Learning Days (AMLD) Africa Ambassador</h3>
+        <p class="when">Jun 2025 – Feb 2026</p>
+        <p>Facilitated local broadcasts and outreach, engaged universities and tech communities around AI events, and supported dialogue on responsible and inclusive AI in Africa.</p>
+      </div>
+    </div></section>
+    <section id="contact"><div class="wrap split">
+      <div>
+        <h2>Contact</h2>
+        <p>Have a project, a role or a collaboration in mind? Send me a message.</p>
+      </div>
+      <form id="form" action="https://formspree.io/f/xayzeqpy" method="POST">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div></section>
+  </main>
+  <footer><div class="wrap">
+    <span>© 2026 Djara Olivier TINA</span>
+    <span><a href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/oliviertina29" target="_blank" rel="noopener">GitHub</a> <a href="https://twitter.com/DjaraTina" target="_blank" rel="noopener">X</a></span>
+  </div></footer>
+  <script src="script.js"></script>
 </body>
 </html>
