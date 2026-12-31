@@ -17,7 +17,8 @@ This project is my personal portfolio, created to showcase my skills, experience
 - Section on my professional experience
 - Display of my certifications
 - Contact form
-- Language switch option (English/French) #TODO
+- English and French versions
+- A walk through personal photos, and a bass guitar that can be played
 
 ## Technologies Used
 - HTML5, CSS3 and JavaScript
@@ -25,7 +26,7 @@ This project is my personal portfolio, created to showcase my skills, experience
 - esbuild for bundling; fonts are self-hosted
 
 ## Build
-`site.js` is generated from `src/`. After editing a file in `src/`:
+`site.js` is generated from `src/`, and the French page `fr/index.html` from `index.html` and `src/fr.json`. Do not edit those two files by hand. After any change to a text or a script, run the build: it lists the texts that have no French translation yet.
 
 ```bash
 npm install

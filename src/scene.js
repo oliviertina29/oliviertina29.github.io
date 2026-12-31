@@ -1,5 +1,6 @@
 import { WebGLRenderer, Scene, PerspectiveCamera, Group, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Color, Vector3, CatmullRomCurve3 } from 'three';
 import * as S from './shapes.js';
+import { t } from './i18n.js';
 
 const ICE = new Color('#dfe6ee'), HOT = new Color('#ff4b2b');
 const vert = `
@@ -46,10 +47,10 @@ const POSE = [
   { side: 1, rx: -.32, ry: -.12, s: 1.12 }
 ];
 const LABELS = [
-  ...['Researcher', 'Scriptwriter', 'Translator', 'Director', 'Controller', 'Human review', 'Voice and edit'].map((t, i) => ({ t, k: 2, p: new Vector3(...S.agentNodes[i]), hot: i === 5, dy: 44 })),
-  { t: 'Internal ledger', k: 1, p: new Vector3(-1.95, 3.1, 0), dy: 0 },
-  { t: 'Partner ledger', k: 1, p: new Vector3(1.95, 3.1, 0), dy: 0 },
-  ...Object.entries(S.cities).map(([t, c]) => ({ t, k: 5, p: new Vector3(...S.geo(...c)), city: true, dx: 14, dy: t === 'Settat' ? 12 : -6 }))
+  ...t.agents.map((x, i) => ({ t: x, k: 2, p: new Vector3(...S.agentNodes[i]), hot: i === 5, dy: 44 })),
+  { t: t.internal, k: 1, p: new Vector3(-1.95, 3.1, 0), dy: 0 },
+  { t: t.partner, k: 1, p: new Vector3(1.95, 3.1, 0), dy: 0 },
+  ...Object.entries(S.cities).map(([x, c]) => ({ t: x, k: 5, p: new Vector3(...S.geo(...c)), city: true, x, ...{ Rabat: { dx: -14, dy: -20 }, Settat: { dx: -14, dy: 2 }, Freetown: { dx: -14, dy: -8 }, Bamako: { dx: 14, dy: -10 }, Hyderabad: { dx: 0, dy: 14 } }[x] }))
 ];
 
 export function start(canvas, layer, { still, getProgress, isCovered }) {
@@ -78,7 +79,7 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
   const paths = {
     1: Array.from({ length: 14 }, (_, i) => arc([-1, (i - 6.5) * .4, 0], [1, (i - 6.5) * .4, 0], .5)),
     2: S.agentNodes.flatMap((a, i) => [arc(a, S.agentNodes[(i + 1) % 7], .5), arc([0, 0, 0], a, .3)]),
-    5: [arc(c[0], c[1], .15), arc(c[1], c[2], .9), arc(c[2], c[3], .35)]
+    5: [arc(c[0], c[1], .15), arc(c[1], c[2], .9), arc(c[2], c[3], 3), arc(c[3], c[2], 1.6), arc(c[2], c[4], .35)]
   };
   const m = 420, sp = new Float32Array(m * 3), sg = new BufferGeometry();
   sg.setAttribute('position', new BufferAttribute(sp, 3));
@@ -110,7 +111,7 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   if (!still) addEventListener('pointermove', e => { mouse.tx = e.clientX / W - .5; mouse.ty = e.clientY / H - .5; }, { passive: true });
 
-  let P = getProgress(), T = 0, last = 0, v = new Vector3(), focus = null;
+  let P = getProgress(), T = 0, last = 0, v = new Vector3(), focus = null, zoom = 0;
   const L = (a, b, t) => a + (b - a) * t;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -121,6 +122,11 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
     group.position.set(L(a.side, b.side, e) * shift, wide ? 0 : 1.75, 0);
     group.rotation.set(L(a.rx, b.rx, e) + mouse.y * .25, L(a.ry, b.ry, e) + mouse.x * .4 + (still ? 0 : Math.sin(T * .25) * .06), 0);
     group.scale.setScalar(L(a.s, b.s, e) * scale);
+    // The map pulls back to show South Asia when the training in India is being read
+    const far = !wide || focus === 'Hyderabad' ? 1 : 0;
+    zoom = still ? far : zoom + (far - zoom) * (1 - Math.exp(-dt * 3));
+    const out = zoom * Math.max(0, Math.min(1, P - 4));
+    group.scale.multiplyScalar(1 - .5 * out); group.position.x -= 3.1 * group.scale.x * out;
     mat.uniforms.uP.value = P; mat.uniforms.uT.value = T;
 
     const k = Math.round(P), near = Math.max(0, 1 - Math.abs(P - k) * 4), set = paths[k];
@@ -135,13 +141,16 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
     }
     group.updateMatrixWorld();
     for (const t of tags) {
-      const o = Math.max(0, 1 - Math.abs(P - t.k) * 5);
+      const o = !wide && t.x === 'Settat' ? 0 : Math.max(0, 1 - Math.abs(P - t.k) * 5);
       t.el.style.opacity = o;
       if (o > 0) {
         v.copy(t.p).applyMatrix4(group.matrixWorld).project(cam);
         const dy = t.dy * (t.city ? 1 : wide ? 1.15 : .8);
-        t.el.style.transform = `translate(${(v.x + 1) * W / 2 + (t.dx || 0)}px,${(1 - v.y) * H / 2 + dy}px)` + (t.city ? '' : ' translateX(-50%)');
-        t.el.classList.toggle('on', t.city && t.t === focus);
+        t.el.classList.toggle('on', !!t.city && t.x === focus);
+        // Side of the point where the label sits; phones have no room on the left
+        const dx = t.dx ? (wide ? t.dx : 14) : 0, w = t.el.offsetWidth;
+        const x = (v.x + 1) * W / 2 + dx - (dx > 0 ? 0 : dx < 0 ? w : w / 2);
+        t.el.style.transform = `translate(${Math.max(8, Math.min(W - w - 8, x))}px,${(1 - v.y) * H / 2 + (!wide && t.x === 'Freetown' ? 4 : dy)}px)`;
       }
     }
     renderer.render(scene, cam);

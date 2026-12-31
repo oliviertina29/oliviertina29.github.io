@@ -11,6 +11,8 @@
   <meta property="og:image" content="https://oliviertina29.github.io/images/portrait.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ff4b2b'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%230c0d10'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="https://oliviertina29.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://oliviertina29.github.io/fr/">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="site.js"></script>
 </head>
@@ -21,6 +23,7 @@
   <header>
     <a class="brand" href="#hero">Olivier Tina</a>
     <nav id="nav" aria-label="Main"><a href="#automation">Automation</a><a href="#agents">AI agents</a><a href="#analytics">Analytics</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#life">Life</a><a href="#contact">Contact</a></nav>
+    <a id="lang" href="fr/" hreflang="fr" lang="fr" aria-label="Lire en français">FR</a>
     <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </header>
   <main id="main">
@@ -85,7 +88,7 @@
 
     <section id="experience" data-chapter class="chapter journey">
       <div class="copy">
-        <h2>From Settat to Freetown</h2>
+        <h2>From Settat to Freetown, via Hyderabad</h2>
         <div class="jobs">
           <article class="job" data-city="Freetown">
             <p class="when">Aug 2026 – Present</p>
@@ -98,6 +101,12 @@
             <h3>Orange Mali</h3>
             <p class="role">Data Scientist, Internship <span>Bamako, Mali</span></p>
             <ul><li>Developed an end-to-end machine learning pipeline predicting customers likely to use competitor SIM cards.</li><li>Compared CatBoost, XGBoost, Random Forest, SVM and Logistic Regression, with SHAP to identify the key business drivers.</li><li>Deployed a Streamlit decision-support tool for the marketing team.</li></ul>
+          </article>
+          <article class="job" data-city="Hyderabad">
+            <p class="when">Mar 2026</p>
+            <h3>ICRISAT India</h3>
+            <p class="role">Two-week intensive training <span>Patancheru, Hyderabad, India</span></p>
+            <ul><li>Completed the course “Digital and Geospatial Technologies for Agricultural Monitoring and Decision Support”.</li><li>Combined geospatial analytics with crop modeling, and explored AI for smart agriculture.</li><li>Supported by ICRISAT, CGIAR and the Indian Technical and Economic Cooperation (ITEC) program.</li></ul>
           </article>
           <article class="job" data-city="Bamako">
             <p class="when">Jan 2025 – Apr 2026</p>
@@ -132,7 +141,7 @@
         <div class="wrap demo">
           <div>
             <h2>Try a reconciliation</h2>
-            <p class="lead">This runs in your browser: 5,000 generated transactions on each side, matched by reference, status and amount. No real data is used.</p>
+            <p class="lead">This runs in your browser: about 5,000 generated transactions on each side, matched by reference, status and amount. No real data is used.</p>
             <button id="d-run" class="btn" type="button">Run it again</button>
           </div>
           <div class="panel" aria-live="polite">
@@ -182,17 +191,29 @@
         <p class="actions"><a class="btn line" href="https://www.linkedin.com/in/djara-olivier-tina/details/certifications/" target="_blank" rel="noopener">Full list on LinkedIn</a></p>
       </div></section>
       <section id="life">
-        <div class="wrap lifehead">
-          <div><h2>Beyond the data</h2><p class="lead">Bass, keyboard and drums, swimming, and time with friends.</p></div>
-          <p class="arrows"><button type="button" id="g-prev" aria-label="Previous photo">←</button><button type="button" id="g-next" aria-label="Next photo">→</button></p>
+        <div class="stage">
+          <div class="shot title" data-x="0" data-y="0"><h2>Beyond the data</h2><p class="lead">Keep scrolling and walk through it.</p></div>
+          <div class="shots">
+            <figure class="shot" data-x="-20" data-y="-3"><img src="images/life/evening.webp" alt="Evening out" loading="lazy" width="640" height="800"><figcaption><b>Evening out</b></figcaption></figure>
+            <figure class="shot" data-x="19" data-y="2"><img src="images/life/session.webp" alt="Speaking up" loading="lazy" width="521" height="609"><figcaption><b>Speaking up</b><span>Deputy Secretary General of the International Students Club at UM6P, 2022 to 2023.</span></figcaption></figure>
+            <p class="shot word" data-x="0" data-y="0"><b lang="bm">I ni ce!</b><span>That is hello in Bambara, one of my two mother tongues with Bomu.</span></p>
+            <figure class="shot" data-x="-17" data-y="3"><img src="images/life/snow.webp" alt="A day in the snow" loading="lazy" width="754" height="525"><figcaption><b>A day in the snow</b><span>With friends.</span></figcaption></figure>
+            <figure class="shot" data-x="20" data-y="-2"><img src="images/life/ocean.webp" alt="By the ocean" loading="lazy" width="889" height="1000"><figcaption><b>By the ocean</b><span>Swimming is one of my hobbies.</span></figcaption></figure>
+            <figure class="shot" data-x="-13" data-y="0"><img src="images/life/company.webp" alt="In good company" loading="lazy" width="1400" height="980"><figcaption><b>In good company</b></figcaption></figure>
+            <figure class="shot" data-x="17" data-y="1"><img src="images/life/curious.webp" alt="Curious mind" loading="lazy" width="828" height="833"><figcaption><b>Curious mind</b><span>Psychology and scientific documentaries.</span></figcaption></figure>
+          </div>
         </div>
-        <div id="ring" tabindex="0" role="group" aria-label="Personal photos">
-          <figure><img src="images/life/bass.webp" alt="On bass" loading="lazy" draggable="false" width="642" height="651"><figcaption><b>On bass</b><span>Music is a constant, next to keyboard and drums.</span></figcaption></figure>
-          <figure><img src="images/life/snow.webp" alt="A day in the snow" loading="lazy" draggable="false" width="754" height="525"><figcaption><b>A day in the snow</b><span>With friends.</span></figcaption></figure>
-          <figure><video src="images/v1.mp4" poster="images/life/jam.webp" controls playsinline preload="none" width="640" height="352"></video><figcaption><b>Jam session</b><span>Playing music with friends.</span></figcaption></figure>
-          <figure><img src="images/life/session.webp" alt="Leading a session" loading="lazy" draggable="false" width="521" height="609"><figcaption><b>Leading a session</b><span>Sharing with other students.</span></figcaption></figure>
-          <figure><img src="images/life/ocean.webp" alt="By the ocean" loading="lazy" draggable="false" width="889" height="1000"><figcaption><b>By the ocean</b><span>Swimming is one of my hobbies.</span></figcaption></figure>
-          <figure><img src="images/life/portrait.webp" alt="Off duty" loading="lazy" draggable="false" width="828" height="833"><figcaption><b>Off duty</b><span>Curious about psychology and scientific documentaries.</span></figcaption></figure>
+      </section>
+      <section id="music">
+        <div class="wrap musichead"><h2>Go on, play my bass</h2><p class="lead">Slide across the strings, or press A, S, D and F. I also play keyboard and drums.</p></div>
+        <div id="bass">
+          <img src="images/life/bass.webp" alt="Djara Olivier Tina playing the bass guitar" loading="lazy" width="642" height="651">
+          <svg id="strings" aria-hidden="true"></svg>
+          <div class="keys"><button type="button" data-s="0" aria-label="Play string E">E</button><button type="button" data-s="1" aria-label="Play string A">A</button><button type="button" data-s="2" aria-label="Play string D">D</button><button type="button" data-s="3" aria-label="Play string G">G</button></div>
+        </div>
+        <div class="wrap jam">
+          <video id="jam" src="images/life/jam.mp4" poster="images/life/jam.webp" muted loop playsinline preload="none" width="640" height="352"></video>
+          <div><h3>Jam session</h3><p>Playing music with friends.</p><button type="button" id="jam-sound" class="btn">Turn the sound on</button></div>
         </div>
       </section>
       <section id="contact"><div class="wrap contact">

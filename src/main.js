@@ -1,6 +1,7 @@
 import { start } from './scene.js';
 import './demo.js';
-import './gallery.js';
+import './life.js';
+import { t } from './i18n.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +15,7 @@ new ResizeObserver(measure).observe(document.body);
 const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const getProgress = () => {
   const h = innerHeight;
-  return tops.slice(1).reduce((s, t) => s + smooth((scrollY - t + h * .85) / (h * .75)), 0);
+  return tops.slice(1).reduce((s, y) => s + smooth((scrollY - y + h * .85) / (h * .75)), 0);
 };
 
 let scene;
@@ -41,9 +42,15 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-40% 0px -55% 0px' });
 $$('main section').forEach(s => spy.observe(s));
 
+// The language switch opens the same section in the other language
+$('#lang').addEventListener('click', e => {
+  const now = $$('main section').filter(s => s.getBoundingClientRect().top < innerHeight * .5).pop();
+  if (now) e.currentTarget.hash = now.id;
+});
+
 // Mobile menu
 const nav = $('#nav'), menu = $('#menu');
-const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
+const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? t.close : 'Menu'; };
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => setMenu(false));
 addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
@@ -52,11 +59,11 @@ addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 const form = $('#form'), status = $('#status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const btn = form.querySelector('button'); btn.disabled = true; status.textContent = 'Sending…';
+  const btn = form.querySelector('button'); btn.disabled = true; status.textContent = t.sending;
   try {
     const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     if (!r.ok) throw 0;
-    form.reset(); status.textContent = 'Message sent. Thank you!';
-  } catch (_) { status.textContent = 'The message could not be sent. Please try again or reach me on LinkedIn.'; }
+    form.reset(); status.textContent = t.sent;
+  } catch (_) { status.textContent = t.failed; }
   btn.disabled = false;
 });

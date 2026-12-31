@@ -1,5 +1,5 @@
 // Target shapes for the particle system. Each returns positions (xyz) and a 0..1 highlight per particle.
-import africa from './africa.js';
+import land from './land.js';
 
 let seed = 7;
 export const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -91,17 +91,17 @@ export const parcels = n => {
   });
 };
 
-// 5. Journey: Africa, framed on the north-west
+// 5. Journey: Africa and South Asia, framed on West Africa
 export const geo = (lon, lat) => [(lon - 6) * .098, (lat - 12) * .102, 0];
-export const cities = { Settat: [-7.6, 33], Rabat: [-6.85, 34.02], Bamako: [-8, 12.65], Freetown: [-13.23, 8.48] };
+export const cities = { Settat: [-7.6, 33], Rabat: [-6.85, 34.02], Bamako: [-8, 12.65], Hyderabad: [78.27, 17.53], Freetown: [-13.23, 8.48] };
 export const journey = n => {
   const marks = Object.values(cities);
   return make(n, i => {
     if (i % 50 === 0) {
-      const c = geo(...marks[(i / 50) % 4]), a = rnd() * 6.2832, r = Math.sqrt(rnd()) * .085;
+      const c = geo(...marks[(i / 50) % 5]), a = rnd() * 6.2832, r = Math.sqrt(rnd()) * .085;
       return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, .05, 1];
     }
-    const k = (i % (africa.length / 2)) * 2, c = geo(africa[k], africa[k + 1]);
+    const k = (i % (land.length / 2)) * 2, c = geo(land[k], land[k + 1]);
     return [c[0] + gauss() * .009, c[1] + gauss() * .009, gauss() * .015, 0];
   });
 };
