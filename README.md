@@ -11,7 +11,7 @@ This project is my personal portfolio, created to showcase my skills, experience
 ## Features
 - Responsive design adapted to different devices
 - Animations and transitions for an enhanced user experience
-- Light and dark themes
+- 3D scenes with a static fallback, and a live reconciliation demo on generated data
 - Presentation of my technical skills
 - Gallery of my personal and academic projects
 - Section on my professional experience
@@ -20,8 +20,20 @@ This project is my personal portfolio, created to showcase my skills, experience
 - Language switch option (English/French) #TODO
 
 ## Technologies Used
-- HTML5, CSS3 and vanilla JavaScript, with no external dependencies
-- Self-hosted fonts: Inter, Space Grotesk, JetBrains Mono
+- HTML5, CSS3 and JavaScript
+- Three.js: one particle system that morphs between six scenes as the page scrolls (`src/shapes.js`, `src/scene.js`)
+- esbuild for bundling; fonts are self-hosted
+
+## Build
+`site.js` is generated from `src/`. After editing a file in `src/`:
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
 
 ## Key Learnings
 Through this project, I was able to:

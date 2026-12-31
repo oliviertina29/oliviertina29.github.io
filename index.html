@@ -1,223 +1,215 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Djara Olivier TINA | Data Analyst and Data Scientist</title>
-  <meta name="description" content="Data Analyst at Orange Money Sierra Leone. Machine learning, computer vision and data engineering.">
-  <meta property="og:title" content="Djara Olivier TINA | Data Analyst and Data Scientist">
+  <title>Djara Olivier TINA | Data, automation and AI agents</title>
+  <meta name="description" content="Data analyst and data scientist in Freetown. Financial control automation, multi-agent AI pipelines, customer analytics and computer vision.">
+  <meta name="theme-color" content="#0c0d10">
+  <meta property="og:title" content="Djara Olivier TINA | Data, automation and AI agents">
+  <meta property="og:description" content="Financial control automation, multi-agent AI pipelines, customer analytics and computer vision.">
   <meta property="og:image" content="https://oliviertina29.github.io/images/portrait.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5eff'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%23fff'/%3E%3C/svg%3E">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(_){}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ff4b2b'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%230c0d10'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#main">Djara Olivier <b>TINA</b></a>
-      <nav id="nav" aria-label="Main"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
-      <button id="theme" class="ghost" type="button">Light</button>
-      <button id="menu" class="ghost" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="#hero">Olivier Tina</a>
+    <nav id="nav" aria-label="Main"><a href="#automation">Automation</a><a href="#agents">AI agents</a><a href="#analytics">Analytics</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#life">Life</a><a href="#contact">Contact</a></nav>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </header>
   <main id="main">
-    <section class="hero">
-      <canvas id="net" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <div>
-          <h1>Djara Olivier TINA</h1>
-          <p class="role">Data Analyst at Orange Money Sierra Leone</p>
-          <p class="lead">I turn large-scale telecom, mobile money and agricultural data into models, tools and decisions, with a background in applied mathematics, data engineering and deep learning.</p>
-          <div class="actions">
-            <a class="btn" href="#contact">Get in touch</a>
-            <a class="btn alt" href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn alt" href="https://github.com/oliviertina29" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-        <img class="portrait" src="images/portrait.jpg" alt="Portrait of Djara Olivier TINA" width="720" height="721">
+    <section id="hero" data-chapter>
+      <div class="copy">
+        <h1>Djara Olivier <span>Tina</span></h1>
+        <p class="lead">I automate financial controls, build AI agents and turn large-scale data into decisions. Data Analyst at Orange Money Sierra Leone.</p>
+        <p class="actions"><a class="btn" href="#automation">See the work</a><a class="btn line" href="#contact">Get in touch</a></p>
       </div>
     </section>
-    <section id="experience"><div class="wrap">
-      <h2>Experience</h2>
-      <div class="jobs">
-        <article class="job">
-          <p class="when">Aug 2026 – Present</p>
-          <div>
-            <h3>Data Analyst</h3>
-            <p class="org">Orange Money Sierra Leone <span>Freetown, Sierra Leone</span></p>
-            <ul class="points"><li>Led an end-to-end data-mining study of the Orange Money data warehouse, covering customers, the distribution network and merchants, to support management decisions.</li><li>Deliver strategic analyses to the CEO and management.</li><li>Automated business reporting, financial controls and bank reconciliation in Python, cutting out manual Excel work.</li><li>Built customer analytics: an RFM segmentation dashboard, a churn prediction model and campaign targeting.</li><li>Strengthened data governance with a KPI dictionary and a product catalogue.</li></ul>
-            <ul class="tags"><li>Python</li><li>Hive</li><li>Streamlit</li><li>Churn</li><li>RFM</li></ul>
-          </div>
-        </article>
-        <article class="job">
-          <p class="when">Apr 2026 – Jun 2026</p>
-          <div>
-            <h3>Data Scientist, Internship</h3>
-            <p class="org">Orange Mali <span>Bamako, Mali</span></p>
-            <ul class="points"><li>Developed an end-to-end machine learning pipeline predicting customers likely to use competitor SIM cards.</li><li>Compared CatBoost, XGBoost, Random Forest, SVM and Logistic Regression, with SHAP to identify the key business drivers.</li><li>Deployed a Streamlit decision-support tool for the marketing team.</li></ul>
-            <ul class="tags"><li>CatBoost</li><li>XGBoost</li><li>SHAP</li><li>Streamlit</li></ul>
-          </div>
-        </article>
-        <article class="job">
-          <p class="when">Jan 2025 – Apr 2026</p>
-          <div>
-            <h3>Research Scholar, Internship</h3>
-            <p class="org">ICRISAT <span>Bamako, Mali</span></p>
-            <ul class="points"><li>Assessed the sustainability of long-term agricultural experiments in N’Tarla (Mali) and Sadoré (Niger).</li><li>Analysed and visualised agronomic indicators to evaluate soil fertility and yield sustainability.</li><li>Developed a mobile application for early plant disease detection using computer vision and deep learning.</li><li>Contributed to scientific writing, workshop reports and concept notes.</li></ul>
-            <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Flutter</li><li>Statistics</li></ul>
-          </div>
-        </article>
-        <article class="job">
-          <p class="when">Mar 2024 – Sep 2024</p>
-          <div>
-            <h3>Data Scientist, Internship</h3>
-            <p class="org">Analytics Lab, UM6P <span>Rabat, Morocco</span></p>
-            <ul class="points"><li>Delimited agricultural plots from satellite imagery.</li><li>Reviewed the literature on satellite image segmentation and edge detection.</li><li>Implemented segmentation models (U-Net, LinkNet, FPN) and analysed imagery in QGIS.</li></ul>
-            <ul class="tags"><li>U-Net</li><li>LinkNet</li><li>FPN</li><li>QGIS</li></ul>
-          </div>
-        </article>
-        <article class="job">
-          <p class="when">Jul 2023 – Sep 2023</p>
-          <div>
-            <h3>Data Science Intern</h3>
-            <p class="org">AI Movement <span>Rabat, Morocco</span></p>
-            <ul class="points"><li>Established the state of the art on knowledge graphs for diagnosis.</li><li>Modelled knowledge graphs with Neo4j and node embedding techniques.</li><li>Implemented link prediction models for maintenance data labeling.</li></ul>
-            <ul class="tags"><li>Neo4j</li><li>Node embeddings</li><li>Link prediction</li></ul>
-          </div>
-        </article>
-        <article class="job">
-          <p class="when">Apr 2021 – Jun 2021</p>
-          <div>
-            <h3>Research Internship</h3>
-            <p class="org">FST Settat <span>Settat, Morocco</span></p>
-            <ul class="points"><li>Studied regression in massive data analysis.</li></ul>
-            <ul class="tags"><li>R</li></ul>
-          </div>
-        </article>
+
+    <section id="automation" data-chapter class="chapter">
+      <div class="copy">
+        <h2>Two ledgers in, exceptions out</h2>
+        <p class="lead">Reconciliations that used to be done by hand in Excel now run end to end, and people only look at what does not match.</p>
+        <ul class="cases">
+          <li><h3>International transfers, BnB</h3><p>Matches outbound transfers against the partner platform, classifies each status and writes the full reconciliation workbook. Delivered as a Windows app, rebuilt and tested on every push.</p></li>
+          <li><h3>Electricity payments, EDSA</h3><p>Extracts payments from the Hive warehouse with Spark, compares them day by day with EDSA sales, traces reversals and refunds, and produces the monthly statement.</p></li>
+          <li><h3>Bank reconciliation</h3><p>One-to-one matching on date, amount and beneficiary read from free-text bank narrations. It never forces a match: doubtful cases go to review.</p></li>
+          <li><h3>Management reporting</h3><p>Daily activity dashboard, merchant dashboard, weekly partnership report and monthly KPI scorecard, generated in Python.</p></li>
+        </ul>
       </div>
-    </div></section>
-    <section id="education" class="band"><div class="wrap">
-      <h2>Education</h2>
-      <div class="grid two">
-        <article class="card edu">
-          <img src="images/um6p.png" alt="" loading="lazy">
+    </section>
+
+    <section id="agents" data-chapter class="chapter flip">
+      <div class="copy">
+        <h2>A team of AI agents that makes videos in Bambara</h2>
+        <p class="lead">IA Bamanankan na explains technology and AI to people who are rarely addressed in their own language.</p>
+        <ul class="cases">
+          <li><h3>Specialised roles</h3><p>One agent researches and checks facts, others write the script, adapt it into spoken Bambara and direct the scenes. A controller validates the result.</p></li>
+          <li><h3>Human in the loop</h3><p>A reviewer can correct the Bambara before anything is produced.</p></li>
+          <li><h3>Automatic production</h3><p>GitHub Actions generates the voice, mixes the sound, animates the scenes and exports the vertical video.</p></li>
+        </ul>
+        <p class="actions"><a class="btn line" href="https://github.com/oliviertina29/IA-bambara" target="_blank" rel="noopener">View the repository</a></p>
+      </div>
+    </section>
+
+    <section id="analytics" data-chapter class="chapter">
+      <div class="copy">
+        <h2>Knowing which customers are about to leave</h2>
+        <p class="lead">Customer analytics on telecom and mobile money data, from the warehouse to the teams that run the campaigns.</p>
+        <ul class="cases">
+          <li><h3>Segmentation and churn</h3><p>RFM dashboard in Streamlit, churn prediction and targeting for retention, win-back and reactivation at Orange Money.</p></li>
+          <li><h3>Multi-SIM prediction</h3><p>Five models compared at Orange Mali, from logistic regression to CatBoost, with SHAP to explain what drives each prediction.</p></li>
+          <li><h3>Data governance</h3><p>A KPI dictionary and a product catalogue that map warehouse data to business products.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="research" data-chapter class="chapter flip">
+      <div class="copy">
+        <h2>Reading fields from orbit and leaves from a phone</h2>
+        <p class="lead">Computer vision research for agriculture at UM6P and ICRISAT.</p>
+        <ul class="cases">
+          <li><h3>Plot delimitation</h3><p>Segmentation of agricultural parcels in satellite imagery with U-Net, LinkNet and FPN, and geospatial analysis in QGIS.</p></li>
+          <li><h3>CropDoctor</h3><p>Mobile app that recognises crop diseases from a photo with an on-device model, then suggests treatments with generative AI.</p></li>
+          <li><h3>Long-term trials</h3><p>Sustainability assessment of cropping systems in N’Tarla, Mali and Sadoré, Niger.</p></li>
+        </ul>
+        <p class="actions"><a class="btn line" href="https://github.com/oliviertina29/Mobile_App_for_plant_disease_detection" target="_blank" rel="noopener">View CropDoctor</a></p>
+      </div>
+    </section>
+
+    <section id="experience" data-chapter class="chapter journey">
+      <div class="copy">
+        <h2>From Settat to Freetown</h2>
+        <div class="jobs">
+          <article class="job" data-city="Freetown">
+            <p class="when">Aug 2026 – Present</p>
+            <h3>Orange Money Sierra Leone</h3>
+            <p class="role">Data Analyst <span>Freetown, Sierra Leone</span></p>
+            <ul><li>Led an end-to-end data-mining study of the Orange Money data warehouse, covering customers, the distribution network and merchants, to support management decisions.</li><li>Deliver strategic analyses to the CEO and management.</li><li>Automated business reporting, financial controls and bank reconciliation in Python, cutting out manual Excel work.</li><li>Built customer analytics: an RFM segmentation dashboard, a churn prediction model and campaign targeting.</li><li>Strengthened data governance with a KPI dictionary and a product catalogue.</li></ul>
+          </article>
+          <article class="job" data-city="Bamako">
+            <p class="when">Apr 2026 – Jun 2026</p>
+            <h3>Orange Mali</h3>
+            <p class="role">Data Scientist, Internship <span>Bamako, Mali</span></p>
+            <ul><li>Developed an end-to-end machine learning pipeline predicting customers likely to use competitor SIM cards.</li><li>Compared CatBoost, XGBoost, Random Forest, SVM and Logistic Regression, with SHAP to identify the key business drivers.</li><li>Deployed a Streamlit decision-support tool for the marketing team.</li></ul>
+          </article>
+          <article class="job" data-city="Bamako">
+            <p class="when">Jan 2025 – Apr 2026</p>
+            <h3>ICRISAT</h3>
+            <p class="role">Research Scholar, Internship <span>Bamako, Mali</span></p>
+            <ul><li>Assessed the sustainability of long-term agricultural experiments in N’Tarla (Mali) and Sadoré (Niger).</li><li>Analysed and visualised agronomic indicators to evaluate soil fertility and yield sustainability.</li><li>Developed a mobile application for early plant disease detection using computer vision and deep learning.</li><li>Contributed to scientific writing, workshop reports and concept notes.</li></ul>
+          </article>
+          <article class="job" data-city="Rabat">
+            <p class="when">Mar 2024 – Sep 2024</p>
+            <h3>Analytics Lab, UM6P</h3>
+            <p class="role">Data Scientist, Internship <span>Rabat, Morocco</span></p>
+            <ul><li>Delimited agricultural plots from satellite imagery.</li><li>Reviewed the literature on satellite image segmentation and edge detection.</li><li>Implemented segmentation models (U-Net, LinkNet, FPN) and analysed imagery in QGIS.</li></ul>
+          </article>
+          <article class="job" data-city="Rabat">
+            <p class="when">Jul 2023 – Sep 2023</p>
+            <h3>AI Movement</h3>
+            <p class="role">Data Science Intern <span>Rabat, Morocco</span></p>
+            <ul><li>Established the state of the art on knowledge graphs for diagnosis.</li><li>Modelled knowledge graphs with Neo4j and node embedding techniques.</li><li>Implemented link prediction models for maintenance data labeling.</li></ul>
+          </article>
+          <article class="job" data-city="Settat">
+            <p class="when">Apr 2021 – Jun 2021</p>
+            <h3>FST Settat</h3>
+            <p class="role">Research Internship <span>Settat, Morocco</span></p>
+            <ul><li>Studied regression in massive data analysis.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div id="after">
+      <section id="demo">
+        <div class="wrap demo">
           <div>
-            <p class="when">2022 – 2024</p>
-            <h3>MSc in Quantitative and Financial Modeling</h3>
-            <p class="track">Data Engineering track</p>
-            <p class="org">Mohammed VI Polytechnic University (UM6P), Morocco</p>
-            <p>Machine learning, deep learning, NLP, stochastic modeling, high performance computing, big data technologies and MLOps.</p>
+            <h2>Try a reconciliation</h2>
+            <p class="lead">This runs in your browser: 5,000 generated transactions on each side, matched by reference, status and amount. No real data is used.</p>
+            <button id="d-run" class="btn" type="button">Run it again</button>
           </div>
-        </article>
-        <article class="card edu">
-          <img src="images/uhp.png" alt="" loading="lazy">
-          <div>
-            <p class="when">2018 – 2021</p>
-            <h3>Bachelor in Applied Mathematics</h3>
-            
-            <p class="org">Hassan 1st University, FST Settat, Morocco</p>
-            <p>Probability, statistics, numerical analysis, linear algebra, scientific computing and object-oriented programming.</p>
+          <div class="panel" aria-live="polite">
+            <div class="figs"><p><b id="d-matched">–</b>matched</p><p class="hot"><b id="d-exc">–</b>exceptions</p><p><b id="d-ms">–</b>matching time</p></div>
+            <ul id="d-kinds"></ul>
+            <div class="scroll"><table><thead><tr><th>Reference</th><th>Internal</th><th>Partner</th><th>Exception</th></tr></thead><tbody id="d-rows"></tbody></table></div>
           </div>
-        </article>
-      </div>
-    </div></section>
-    <section id="projects"><div class="wrap">
-      <h2>Projects</h2>
-      <div class="grid three">
-        <a class="card project" href="https://github.com/oliviertina29/Mobile_App_for_plant_disease_detection" target="_blank" rel="noopener">
-          <h3>CropDoctor</h3>
-          <p>Mobile app that identifies crop diseases from a photo with a TensorFlow Lite model, then suggests treatments.</p>
-          <ul class="tags"><li>Flutter</li><li>TensorFlow Lite</li><li>Generative AI</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-        <a class="card project" href="https://github.com/oliviertina29/IA-bambara" target="_blank" rel="noopener">
-          <h3>IA Bamanankan na</h3>
-          <p>Short videos explaining technology and AI in Bambara, produced by an automated pipeline: speech synthesis, animation and export.</p>
-          <ul class="tags"><li>Text-to-speech</li><li>GitHub Actions</li><li>Education</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-        <a class="card project" href="https://github.com/oliviertina29/MLops-for-covid-19-detection" target="_blank" rel="noopener">
-          <h3>COVID-19 detection from X-rays</h3>
-          <p>Transfer learning on chest X-rays (VGG-16, DenseNet169) with MLOps practices and experiment tracking.</p>
-          <ul class="tags"><li>MLflow</li><li>Transfer learning</li><li>CNN</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-        <a class="card project" href="https://github.com/oliviertina29/Employability-Monitoring-Dashboard" target="_blank" rel="noopener">
-          <h3>Student employability dashboard</h3>
-          <p>Interactive dashboard for the UM6P Career Center: placement rates, forecasts, market trends and satisfaction.</p>
-          <ul class="tags"><li>Streamlit</li><li>Forecasting</li><li>Data viz</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-        <a class="card project" href="https://github.com/oliviertina29/ats" target="_blank" rel="noopener">
-          <h3>Applicant tracking system</h3>
-          <p>Web application for managing job applications, with a REST API and a dashboard interface.</p>
-          <ul class="tags"><li>Flask</li><li>Streamlit</li><li>Docker</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-        <a class="card project" href="https://github.com/oliviertina29/reputation-tracker" target="_blank" rel="noopener">
-          <h3>Product reputation monitoring</h3>
-          <p>Big data architecture collecting multi-source reviews, with BERT and DistilBERT fine-tuned for sentiment analysis.</p>
-          <ul class="tags"><li>Airflow</li><li>Spark</li><li>Kafka</li><li>BERT</li></ul>
-          <span class="go">View on GitHub</span>
-        </a>
-      </div>
-    </div></section>
-    <section id="skills" class="band"><div class="wrap">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill"><h3>Programming</h3><ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>Matlab</li></ul></div>
-        <div class="skill"><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>CatBoost</li><li>XGBoost</li><li>SHAP</li><li>Hugging Face</li></ul></div>
-        <div class="skill"><h3>Computer vision and GIS</h3><ul class="tags"><li>U-Net</li><li>LinkNet</li><li>FPN</li><li>Satellite imagery</li><li>QGIS</li></ul></div>
-        <div class="skill"><h3>Graphs</h3><ul class="tags"><li>Neo4j</li><li>Cypher</li><li>Node embeddings</li><li>Link prediction</li></ul></div>
-        <div class="skill"><h3>Big data and MLOps</h3><ul class="tags"><li>Spark</li><li>Kafka</li><li>Airflow</li><li>Hive</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>Streamlit</li></ul></div>
-        <div class="skill"><h3>Languages</h3><ul class="tags"><li>English (fluent)</li><li>French (fluent)</li><li>Bambara (native)</li><li>Bomu (native)</li></ul></div>
-      </div>
-    </div></section>
-    <section id="certifications"><div class="wrap">
-      <h2>Certifications</h2>
-      <ul class="certs">
-        <li><div><h3>HCIE-Big Data-Data Mining Course</h3><p>Huawei</p></div><p class="when">Oct 2022</p><a href="images/Certificats/Certificats/HUAWEI%20HCIE%20Data%20Mining.pdf" target="_blank" rel="noopener" aria-label="View certificate: HCIE-Big Data-Data Mining Course">View</a></li>
-        <li><div><h3>Data Management and Analysis Course</h3><p>Huawei</p></div><p class="when">Oct 2022</p><a href="images/Certificats/Certificats/HUAWEI%20DBMS.pdf" target="_blank" rel="noopener" aria-label="View certificate: Data Management and Analysis Course">View</a></li>
-        <li><div><h3>Introduction to TelcoCloud: Towards Cloud-native Telecom</h3><p>LabLabee</p></div><p class="when">Dec 2026</p></li>
-        <li><div><h3>Design Telco Cloud Integration with CI/CD</h3><p>LabLabee</p></div><p class="when">Dec 2026</p></li>
-        <li><div><h3>Telco Containers with Docker</h3><p>LabLabee</p></div><p class="when">Sep 2026</p></li>
-        <li><div><h3>Digital and Geospatial Technologies for Agricultural Monitoring and Decision Support</h3><p>ICRISAT</p></div><p class="when">Mar 2026</p></li>
-        <li><div><h3>From Indicator to Map with ArcGIS</h3><p>CEFED</p></div><p class="when">Dec 2025</p></li>
-        <li><div><h3>Designing and Implementing a Monitoring and Evaluation System</h3><p>Agence Française de Développement</p></div><p class="when">Dec 2025</p><a href="https://mooc-campus.afd.fr/admin/tool/certificate/index.php?code=5764067578DT" target="_blank" rel="noopener" aria-label="View certificate: Designing and Implementing a Monitoring and Evaluation System">View</a></li>
-        <li><div><h3>Becoming a Python Developer</h3><p>LinkedIn Learning</p></div><p class="when">Sep 2024</p><a href="https://www.linkedin.com/learning/certificates/cfa05a6607d790502fd3bdb976192bce4f1e1665d3755f5d91353e163f345db8/" target="_blank" rel="noopener" aria-label="View certificate: Becoming a Python Developer">View</a></li>
-        <li><div><h3>Become a Specialist in AI and Machine Learning</h3><p>LinkedIn Learning</p></div><p class="when">Mar 2022</p><a href="https://www.linkedin.com/learning/certificates/974e4353b486c06ebc4a324537273296abf39b70d8e3a3763712ff047634b9db/" target="_blank" rel="noopener" aria-label="View certificate: Become a Specialist in AI and Machine Learning">View</a></li>
-        <li><div><h3>Machine Learning</h3><p>Simplilearn</p></div><p class="when">Mar 2022</p><a href="images/Certificats/Certificats/ML%20Simplilearn.pdf" target="_blank" rel="noopener" aria-label="View certificate: Machine Learning">View</a></li>
-        <li><div><h3>AI for Everyone</h3><p>DeepLearning.AI, Coursera</p></div><p class="when">Dec 2021</p><a href="images/Certificats/Certificats/Certificat%20l_IA%20pour%20tous.pdf" target="_blank" rel="noopener" aria-label="View certificate: AI for Everyone">View</a></li>
-      </ul>
-      <p class="more"><a href="https://www.linkedin.com/in/djara-olivier-tina/details/certifications/" target="_blank" rel="noopener">See the full list on LinkedIn</a></p>
-    </div></section>
-    <section id="community" class="band"><div class="wrap split">
-      <h2>Community</h2>
-      <div>
-        <h3>Applied Machine Learning Days (AMLD) Africa Ambassador</h3>
-        <p class="when">Jun 2025 – Feb 2026</p>
-        <p>Facilitated local broadcasts and outreach, engaged universities and tech communities around AI events, and supported dialogue on responsible and inclusive AI in Africa.</p>
-      </div>
-    </div></section>
-    <section id="contact"><div class="wrap split">
-      <div>
-        <h2>Contact</h2>
-        <p>Have a project, a role or a collaboration in mind? Send me a message.</p>
-      </div>
-      <form id="form" action="https://formspree.io/f/xayzeqpy" method="POST">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Message<textarea name="message" rows="5" required></textarea></label>
-        <button class="btn" type="submit">Send message</button>
-        <p id="status" role="status"></p>
-      </form>
-    </div></section>
+        </div>
+      </section>
+      <section id="projects"><div class="wrap">
+        <h2>Open projects</h2>
+        <ul class="rows">
+          <li><a href="https://github.com/oliviertina29/Mobile_App_for_plant_disease_detection" target="_blank" rel="noopener"><h3>CropDoctor</h3><p>Mobile app that identifies crop diseases from a photo with a TensorFlow Lite model, then suggests treatments.</p><span>Flutter, TensorFlow Lite, Generative AI</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://github.com/oliviertina29/IA-bambara" target="_blank" rel="noopener"><h3>IA Bamanankan na</h3><p>Short videos explaining technology and AI in Bambara, produced by an automated pipeline: speech synthesis, animation and export.</p><span>Text-to-speech, GitHub Actions, Education</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://github.com/oliviertina29/MLops-for-covid-19-detection" target="_blank" rel="noopener"><h3>COVID-19 detection from X-rays</h3><p>Transfer learning on chest X-rays (VGG-16, DenseNet169) with MLOps practices and experiment tracking.</p><span>MLflow, Transfer learning, CNN</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://github.com/oliviertina29/Employability-Monitoring-Dashboard" target="_blank" rel="noopener"><h3>Student employability dashboard</h3><p>Interactive dashboard for the UM6P Career Center: placement rates, forecasts, market trends and satisfaction.</p><span>Streamlit, Forecasting, Data viz</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://github.com/oliviertina29/ats" target="_blank" rel="noopener"><h3>Applicant tracking system</h3><p>Web application for managing job applications, with a REST API and a dashboard interface.</p><span>Flask, Streamlit, Docker</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://github.com/oliviertina29/reputation-tracker" target="_blank" rel="noopener"><h3>Product reputation monitoring</h3><p>Big data architecture collecting multi-source reviews, with BERT and DistilBERT fine-tuned for sentiment analysis.</p><span>Airflow, Spark, Kafka, BERT</span><i aria-hidden="true">↗</i></a></li>
+        </ul>
+      </div></section>
+      <section id="skills"><div class="wrap two">
+        <div><h2>Toolbox</h2><dl><div><dt>Automation</dt><dd>Python, PySpark, Hive SQL, Excel, VBA and Access, Windows apps, GitHub Actions</dd></div><div><dt>AI and agents</dt><dd>Multi-agent pipelines, Generative AI, Hugging Face, PyTorch, TensorFlow</dd></div><div><dt>Data science</dt><dd>Scikit-learn, CatBoost, XGBoost, SHAP, R, Streamlit</dd></div><div><dt>Computer vision and GIS</dt><dd>U-Net, LinkNet, FPN, QGIS, ArcGIS</dd></div><div><dt>Data engineering</dt><dd>Spark, Kafka, Airflow, Hive, MLflow, FastAPI, Docker</dd></div><div><dt>Graphs</dt><dd>Neo4j, Cypher, Node embeddings, Link prediction</dd></div><div><dt>Languages</dt><dd>English, French, Bambara, Bomu</dd></div></dl></div>
+        <div><h2>Education</h2><div class="edu">
+          <article><img src="images/um6p.png" alt="" loading="lazy" width="72" height="72"><div><p class="when">2022 – 2024</p><h3>MSc in Quantitative and Financial Modeling</h3><p>Data Engineering track. Mohammed VI Polytechnic University (UM6P), Morocco.</p></div></article>
+          <article><img src="images/uhp.png" alt="" loading="lazy" width="72" height="72"><div><p class="when">2018 – 2021</p><h3>Bachelor in Applied Mathematics</h3><p>Hassan 1st University, FST Settat, Morocco.</p></div></article>
+          </div>
+          <h3 class="sub">Community</h3>
+          <p>Applied Machine Learning Days (AMLD) Africa Ambassador, Jun 2025 – Feb 2026. Local broadcasts, outreach with universities and tech communities, and dialogue on responsible AI.</p>
+        </div>
+      </div></section>
+      <section id="certifications"><div class="wrap">
+        <h2>Certifications</h2>
+        <ul class="certs">
+          <li><a href="images/Certificats/Certificats/HUAWEI%20HCIE%20Data%20Mining.pdf" target="_blank" rel="noopener"><b>HCIE-Big Data-Data Mining Course</b><span>Huawei</span><time>Oct 2022</time><i aria-hidden="true">↗</i></a></li>
+          <li><a href="images/Certificats/Certificats/HUAWEI%20DBMS.pdf" target="_blank" rel="noopener"><b>Data Management and Analysis Course</b><span>Huawei</span><time>Oct 2022</time><i aria-hidden="true">↗</i></a></li>
+          <li><div><b>Introduction to TelcoCloud: Towards Cloud-native Telecom</b><span>LabLabee</span><time>Dec 2026</time></div></li>
+          <li><div><b>Design Telco Cloud Integration with CI/CD</b><span>LabLabee</span><time>Dec 2026</time></div></li>
+          <li><div><b>Telco Containers with Docker</b><span>LabLabee</span><time>Sep 2026</time></div></li>
+          <li><div><b>Digital and Geospatial Technologies for Agricultural Monitoring and Decision Support</b><span>ICRISAT</span><time>Mar 2026</time></div></li>
+          <li><div><b>From Indicator to Map with ArcGIS</b><span>CEFED</span><time>Dec 2025</time></div></li>
+          <li><a href="https://mooc-campus.afd.fr/admin/tool/certificate/index.php?code=5764067578DT" target="_blank" rel="noopener"><b>Designing and Implementing a Monitoring and Evaluation System</b><span>Agence Française de Développement</span><time>Dec 2025</time><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.linkedin.com/learning/certificates/cfa05a6607d790502fd3bdb976192bce4f1e1665d3755f5d91353e163f345db8/" target="_blank" rel="noopener"><b>Becoming a Python Developer</b><span>LinkedIn Learning</span><time>Sep 2024</time><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.linkedin.com/learning/certificates/974e4353b486c06ebc4a324537273296abf39b70d8e3a3763712ff047634b9db/" target="_blank" rel="noopener"><b>Become a Specialist in AI and Machine Learning</b><span>LinkedIn Learning</span><time>Mar 2022</time><i aria-hidden="true">↗</i></a></li>
+          <li><a href="images/Certificats/Certificats/ML%20Simplilearn.pdf" target="_blank" rel="noopener"><b>Machine Learning</b><span>Simplilearn</span><time>Mar 2022</time><i aria-hidden="true">↗</i></a></li>
+          <li><a href="images/Certificats/Certificats/Certificat%20l_IA%20pour%20tous.pdf" target="_blank" rel="noopener"><b>AI for Everyone</b><span>DeepLearning.AI, Coursera</span><time>Dec 2021</time><i aria-hidden="true">↗</i></a></li>
+        </ul>
+        <p class="actions"><a class="btn line" href="https://www.linkedin.com/in/djara-olivier-tina/details/certifications/" target="_blank" rel="noopener">Full list on LinkedIn</a></p>
+      </div></section>
+      <section id="life">
+        <div class="wrap lifehead">
+          <div><h2>Beyond the data</h2><p class="lead">Bass, keyboard and drums, swimming, and time with friends.</p></div>
+          <p class="arrows"><button type="button" id="g-prev" aria-label="Previous photo">←</button><button type="button" id="g-next" aria-label="Next photo">→</button></p>
+        </div>
+        <div id="ring" tabindex="0" role="group" aria-label="Personal photos">
+          <figure><img src="images/life/bass.webp" alt="On bass" loading="lazy" draggable="false" width="642" height="651"><figcaption><b>On bass</b><span>Music is a constant, next to keyboard and drums.</span></figcaption></figure>
+          <figure><img src="images/life/snow.webp" alt="A day in the snow" loading="lazy" draggable="false" width="754" height="525"><figcaption><b>A day in the snow</b><span>With friends.</span></figcaption></figure>
+          <figure><video src="images/v1.mp4" poster="images/life/jam.webp" controls playsinline preload="none" width="640" height="352"></video><figcaption><b>Jam session</b><span>Playing music with friends.</span></figcaption></figure>
+          <figure><img src="images/life/session.webp" alt="Leading a session" loading="lazy" draggable="false" width="521" height="609"><figcaption><b>Leading a session</b><span>Sharing with other students.</span></figcaption></figure>
+          <figure><img src="images/life/ocean.webp" alt="By the ocean" loading="lazy" draggable="false" width="889" height="1000"><figcaption><b>By the ocean</b><span>Swimming is one of my hobbies.</span></figcaption></figure>
+          <figure><img src="images/life/portrait.webp" alt="Off duty" loading="lazy" draggable="false" width="828" height="833"><figcaption><b>Off duty</b><span>Curious about psychology and scientific documentaries.</span></figcaption></figure>
+        </div>
+      </section>
+      <section id="contact"><div class="wrap contact">
+        <img src="images/portrait.jpg" alt="Portrait of Djara Olivier Tina" loading="lazy" width="720" height="721">
+        <div>
+          <h2>Have a process to automate?</h2>
+          <form id="form" action="https://formspree.io/f/xayzeqpy" method="POST">
+            <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+            <label for="f-mail">Email<input id="f-mail" type="email" name="email" autocomplete="email" required></label>
+            <label for="f-msg" class="full">Message<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+            <button class="btn" type="submit">Send message</button>
+            <p id="status" role="status"></p>
+          </form>
+        </div>
+      </div></section>
+      <footer><div class="wrap"><span>© 2026 Djara Olivier Tina</span><a href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/oliviertina29" target="_blank" rel="noopener">GitHub</a><a href="https://twitter.com/DjaraTina" target="_blank" rel="noopener">X</a></div></footer>
+    </div>
   </main>
-  <footer><div class="wrap">
-    <span>© 2026 Djara Olivier TINA</span>
-    <span><a href="https://www.linkedin.com/in/djara-olivier-tina/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/oliviertina29" target="_blank" rel="noopener">GitHub</a> <a href="https://twitter.com/DjaraTina" target="_blank" rel="noopener">X</a></span>
-  </div></footer>
-  <script src="script.js"></script>
 </body>
 </html>
