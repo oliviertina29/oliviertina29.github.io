@@ -42,6 +42,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{box-shadow:
 .journey{align-items:flex-start}.jobs{margin-top:8vh}
 .job{padding:5vh 0;opacity:.5;transition:opacity .4s}.job.now,.job:focus-within,.no-gl .job{opacity:1}
 .job h3{font-size:clamp(1.5rem,2.3vw,2rem);font-weight:700;margin:4px 0}
+.proof{display:inline-block;margin-top:22px;font-weight:650}.proof img{display:block;width:min(100%,340px);height:auto;border-radius:10px;margin-bottom:10px;transition:transform .3s}.proof:hover img{transform:scale(1.03)}
 .job ul{margin-top:14px;color:var(--soft);display:grid;gap:8px}
 .role{font-weight:600}.role span{font-weight:400;color:var(--soft);margin-left:10px}
 .when{color:var(--soft);font-size:.95rem;font-variant-numeric:tabular-nums}
