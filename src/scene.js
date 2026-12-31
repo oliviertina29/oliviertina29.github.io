@@ -101,13 +101,16 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
     layer.append(el); return { ...l, el };
   });
 
-  let W, H, wide, shift, scale;
+  let W, H, wide, shift, scale, midY;
   const size = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = W >= 900;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, wide ? 1.75 : 2)); renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.position.z = 11; cam.updateProjectionMatrix();
     const vw = 8 * cam.aspect;
-    shift = wide ? vw * .24 : 0; scale = wide ? Math.min(1, vw * .43 / 6.4) : Math.min(.62, vw / 7.2);
+    shift = wide ? vw * .24 : 0; // On phones the shape is centred in the free space between the header and the text, which starts at 62vh
+    const top = (document.querySelector('header')?.offsetHeight || 72) + 8, free = Math.max(.5, (H * .61 - top) * 8 / H);
+    midY = 4 - (top + H * .61) * 4 / H;
+    scale = wide ? Math.min(1, vw * .43 / 6.4) : Math.min(.62, vw / 7.2, free / 7.4);
     mat.uniforms.uSize.value = renderer.getPixelRatio() * H * (wide ? .034 : .026);
   };
   size(); addEventListener('resize', () => { size(); if (still) frame(0); });
@@ -123,7 +126,7 @@ export function start(canvas, layer, { still, getProgress, isCovered }) {
     P = still ? Math.round(getProgress()) : P + (getProgress() - P) * (1 - Math.exp(-dt * 7));
     const i = Math.min(5, Math.floor(P)), f = P - i, e = f * f * (3 - 2 * f), a = POSE[i], b = POSE[i + 1];
     mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
-    group.position.set(L(a.side, b.side, e) * shift, wide ? 0 : 1.75, 0);
+    group.position.set(L(a.side, b.side, e) * shift, wide ? 0 : L(1.75, midY, Math.min(1, P)), 0);
     group.rotation.set(L(a.rx, b.rx, e) + mouse.y * .25, L(a.ry, b.ry, e) + mouse.x * .4 + (still ? 0 : Math.sin(T * .25) * .06), 0);
     group.scale.setScalar(L(a.s, b.s, e) * scale);
     // The map pulls back to show South Asia when the training in India is being read
