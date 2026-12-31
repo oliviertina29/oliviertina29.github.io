@@ -5,7 +5,7 @@ const months = { Jan: 'janv.', Feb: 'févr.', Mar: 'mars', Apr: 'avr.', May: 'ma
 const missing = new Set(), used = new Set();
 const tr = s => {
   const k = s.trim();
-  if (!/[A-Za-z]/.test(k)) return s;
+  if (!/[A-Za-z]/.test(k) || k === 'EN' || k === 'FR') return s;
   if (k in dict) { used.add(k); return s.replace(k, () => dict[k]); }
   if (/^[A-Z][a-z]{2} \d{4}( – ([A-Z][a-z]{2} \d{4}|Present))?$/.test(k)) return s.replace(/[A-Z][a-z]{2}(?= \d)/g, m => months[m]).replace('Present', 'aujourd’hui');
   missing.add(k); return s;
