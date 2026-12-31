@@ -6,7 +6,7 @@ import { t } from './i18n.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Scroll position expressed in chapters: 0 = hero ... 5 = journey
+// Scroll position expressed in chapters: 0 = hero ... 6 = journey
 const chapters = $$('[data-chapter]'), after = $('#after');
 let tops = [], end = 0;
 const measure = () => { tops = chapters.map(c => c.getBoundingClientRect().top + scrollY); end = after.getBoundingClientRect().top + scrollY; };

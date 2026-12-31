@@ -22,7 +22,7 @@ This project is my personal portfolio, created to showcase my skills, experience
 
 ## Technologies Used
 - HTML5, CSS3 and JavaScript
-- Three.js: one particle system that morphs between six scenes as the page scrolls (`src/shapes.js`, `src/scene.js`)
+- Three.js: one particle system that morphs between seven scenes as the page scrolls (`src/shapes.js`, `src/scene.js`)
 - esbuild for bundling; fonts are self-hosted
 
 ## Build

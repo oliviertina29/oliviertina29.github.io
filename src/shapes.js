@@ -23,7 +23,33 @@ export const core = n => make(n, i => {
   return [x * r, y * r, z * r, 0];
 });
 
-// 1. Reconciliation: two ledgers facing each other, unmatched records drift out in the accent colour
+// 1. Reporting: a dashboard drawn in depth, with KPI tiles, a trend, a gauge and live bars (illustrative shapes, no real figures)
+export const trend = x => .75 + .13 * (x + 1.2) + .3 * Math.sin(x * 2.1) * Math.cos(x * .9);
+const bars = [.8, 1.15, .95, 1.4, 1.2, 1.65, 1.45, 1.8, 1.55, 2.05];
+export const tiles = [-2, 0, 2];
+const frame = (cx, cy, w, h) => {
+  const t = rnd() * 2 * (w + h);
+  return t < w ? [cx - w / 2 + t, cy - h / 2] : t < 2 * w ? [cx - w / 2 + t - w, cy + h / 2]
+    : t < 2 * w + h ? [cx - w / 2, cy - h / 2 + t - 2 * w] : [cx + w / 2, cy - h / 2 + t - 2 * w - h];
+};
+export const dashboard = n => make(n, i => {
+  const j = i % 20, z = () => (rnd() - .5) * .03;
+  if (j < 3) { const [x, y] = frame(tiles[j], 2.35, 1.8, .85); return [x, y, .25 + z()]; }
+  if (j === 3) { const k = i / 20 % 3 | 0, u = rnd(); return [tiles[k] - .7 + u * 1.4 * [.82, .64, .9][k], 2.12 + rnd() * .1, .3 + z(), k === 1 ? 1 : 0]; }
+  if (j < 8) { // trend line and the area below it
+    const x = -2.9 + rnd() * 3.6, y = trend(x);
+    return j < 6 ? [x, y + gauss() * .015, .15 + z(), 1] : [x, y - (y + .15) * Math.pow(rnd(), 1.6), .15 + z()];
+  }
+  if (j < 11) { // gauge
+    const a = rnd() * 6.2832, r = .62 + rnd() * .22, done = a < 4.6;
+    return [2 + Math.sin(a) * r, .78 + Math.cos(a) * r, .2 + z() + (done ? .12 : 0), done && j === 8 ? 1 : 0];
+  }
+  const k = Math.floor(rnd() * 10), w = .4, h = bars[k], f = rnd(); // bars, mostly drawn on their faces
+  const x = -2.7 + k * .6, y = -2.75 + rnd() * h, u = (rnd() - .5) * w, v = (rnd() - .5) * w, hot = k === 9 ? 1 : 0;
+  return f < .45 ? [x + u, y, w / 2, hot] : f < .7 ? [x + (rnd() < .5 ? -1 : 1) * w / 2, y, v, hot] : f < .88 ? [x + u, -2.75 + h, v, hot] : [x + u, y, -w / 2, hot];
+});
+
+// 2. Reconciliation: two ledgers facing each other, unmatched records drift out in the accent colour
 export const ledgers = n => {
   const rows = 34, cols = 9;
   return make(n, i => {
@@ -36,7 +62,7 @@ export const ledgers = n => {
   });
 };
 
-// 2. Agents: specialised nodes around a shared orchestrator
+// 3. Agents: specialised nodes around a shared orchestrator
 export const agentNodes = Array.from({ length: 7 }, (_, i) => {
   const a = Math.PI / 2 - i * 6.28318 / 7;
   return [Math.cos(a) * 2.6, Math.sin(a) * 2.45, Math.sin(i * 2.1) * .7];
@@ -52,7 +78,7 @@ export const agents = n => make(n, i => {
   return [0, 1, 2].map(j => c[j] + (d[j] - c[j]) * t + gauss() * .012);
 });
 
-// 3. Customer segments: clusters in a 3D feature space
+// 4. Customer segments: clusters in a 3D feature space
 const seg = [[-1.7, 1.25, .3, .5, 5], [1.35, 1.6, -.6, .42, 4], [.2, -.1, .7, .6, 6], [-1.6, -1.6, -.5, .45, 4], [1.9, -1.3, .4, .4, 4]];
 export const segments = n => {
   const bag = seg.flatMap((s, k) => Array(s[4]).fill(k));
@@ -66,7 +92,7 @@ export const segments = n => {
   });
 };
 
-// 4. Satellite parcels: a landscape cut into fields with crop rows
+// 5. Satellite parcels: a landscape cut into fields with crop rows
 export const parcels = n => {
   const out = [];
   const cut = (x, y, w, h, d) => {
@@ -91,7 +117,7 @@ export const parcels = n => {
   });
 };
 
-// 5. Journey: Africa and South Asia, framed on West Africa
+// 6. Journey: Africa and South Asia, framed on West Africa
 export const geo = (lon, lat) => [(lon - 6) * .098, (lat - 12) * .102, 0];
 export const cities = { Settat: [-7.6, 33], Rabat: [-6.85, 34.02], Bamako: [-8, 12.65], Hyderabad: [78.27, 17.53], Freetown: [-13.23, 8.48] };
 export const journey = n => {
